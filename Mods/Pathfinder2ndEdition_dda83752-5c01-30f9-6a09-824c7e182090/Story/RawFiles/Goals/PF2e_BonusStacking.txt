@@ -1476,6 +1476,35 @@ RemoveStatus(_Char, "DRAINED_2_APPLY");
 ApplyStatus(_Char, "DRAINED_APPLY", -1.0, 1);
 
 //END_REGION
+
+// Lorroakan: strip template spells the PF2e kit replaces (see NPC_Lorroakan_Spells)
+IF
+EnteredCombat((CHARACTER)_Char, _)
+AND
+HasPassive(_Char, "NPC_Lorroakan_Spells", 1)
+AND
+HasSpell(_Char, "Projectile_ChromaticOrb", 1)
+THEN
+RemoveSpell(_Char, "Projectile_ChromaticOrb", 1);
+
+IF
+EnteredCombat((CHARACTER)_Char, _)
+AND
+HasPassive(_Char, "NPC_Lorroakan_Spells", 1)
+AND
+HasSpell(_Char, "Target_ShockingGrasp", 1)
+THEN
+RemoveSpell(_Char, "Target_ShockingGrasp", 1);
+
+IF
+EnteredCombat((CHARACTER)_Char, _)
+AND
+HasPassive(_Char, "NPC_Lorroakan_Spells", 1)
+AND
+HasSpell(_Char, "Projectile_PoisonSpray", 1)
+THEN
+RemoveSpell(_Char, "Projectile_PoisonSpray", 1);
+
 EXITSECTION
 
 ENDEXITSECTION
