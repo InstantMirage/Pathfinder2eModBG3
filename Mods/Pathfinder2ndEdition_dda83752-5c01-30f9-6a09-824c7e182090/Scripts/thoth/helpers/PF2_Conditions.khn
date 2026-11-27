@@ -1556,6 +1556,21 @@ function DehydrateDC(target,source)
 	return dc
 end
 
+-- Sudden blight gives a -2 circ penalty to diseased targets
+function SuddenBlightDC(target,source)
+	target = target or context.Target
+	source = source or context.Source
+	dc = SourceSpellDC(10,source)
+	
+	if HasStatus('SG_Disease',target).Result and not Tagged('CIRC_PEN_2FORT',target).Result and not Tagged('CIRC_PEN_1FORT',target).Result then
+		dc = dc + 2
+	elseif HasStatus('SG_Disease',target).Result and Tagged('CIRC_PEN_1FORT',target).Result then
+		dc = dc + 1
+	end
+
+	return dc
+end
+
 function SkillCrit()
 	local total, difficulty, natural = LastConditionRollValues(ConditionRollType.ConditionSkillCheck)
 	if natural == 1 then

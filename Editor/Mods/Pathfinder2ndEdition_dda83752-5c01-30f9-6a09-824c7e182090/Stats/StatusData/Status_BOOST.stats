@@ -348,6 +348,33 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7e0ac7c4-e10a-4f36-a769-87560053a3a3" />
+        <field name="Name" type="NameTableFieldDefinition" value="CircumstancePenalty1FortSaves" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="2f434ec9-180f-4798-b8b6-33e26ff295da" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h681ae752gdf27ged74g7732gd380b32985b3" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h91b3518cg4eceg97b1geabfg610e9f08fadf" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Debuff" />
+        <field name="StackId" type="StringTableFieldDefinition" value="CIRCUMSTANCE_PENALTY_FORTSAVES" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="RollBonus(SavingThrow,-1,Constitution);" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="not Tagged('CIRC_PEN_1FORT')" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="88467fbf-c6f1-434d-a2f6-a650289946a6" />
+        <field name="Name" type="NameTableFieldDefinition" value="CircumstancePenalty2FortSaves" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="1f4407fa-48d9-42d6-9217-3c822c3cb9b4" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h67e15b86g2a38gd58eg3a4bg9bf12d6bd647" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h63d4d42cgc8deg45d4g5096ga5b92749384c" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Debuff" />
+        <field name="StackId" type="StringTableFieldDefinition" value="CIRCUMSTANCE_PENALTY_FORTSAVES" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="RollBonus(SavingThrow,-2,Constitution);" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="not Tagged('CIRC_PEN_2FORT')" />
+        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="IF(Tagged('CIRC_PEN_1FORT')):ApplyStatus(CircumstancePenalty1FortSaves,100,-1)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="e385fdc1-0174-44b6-9b67-3a2f426021ca" />
         <field name="Name" type="NameTableFieldDefinition" value="CircumstanceBonus1ReflexSaves" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="2f434ec9-180f-4798-b8b6-33e26ff295da" />
@@ -6630,9 +6657,11 @@
         <field name="Name" type="NameTableFieldDefinition" value="LOOSE_TIMES_ARROW" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e31f1a64-929c-4b52-830f-6f701aecbecc" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="ha467c4c5g7b09gecb5gf36fge2e1062577d4" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hce76062dge8b3gf188gd7c0g19df918fe145" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hce76062dge8b3gf188gd7c0g19df918fe145" version="2" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(LOOSE_TIMES_ACTION,100,1)" />
         <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(LOOSE_TIMES_ACTION)" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="TickingWithSource" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -6642,8 +6671,9 @@
         <field name="Using" type="BaseClassTableFieldDefinition" value="c56c23c5-3cc7-445b-ab69-018b8001faf0" />
         <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(LooseTimesArrowSpellCheck(),ModifyUseCosts(Replace,ActionPoint,0,0,ActionPoint),ModifyIconGlow(),ModifyTooltipDescription());" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h1aaae8cfg8848g11ecg776egb796816d6bbc" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb135760dg47d6gafe4ga9c4g46d7d6033725" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92af4844g3958gaac6g38deg049a6d953219" version="1" />
         <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="LooseTimesArrowSpellCheck()" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -9548,10 +9578,52 @@
         <field name="Name" type="NameTableFieldDefinition" value="ENSNARED_VINES" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="f4078f78-c7be-4bea-b449-a173313bbb38" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_Restrained;SG_Condition;SG_Surface" enumeration_type_name="StatusGroupFlags" version="1" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h24aa6ca7g37e1gab6egf839ge05b6c0ddfa8" version="1" />
-        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(ENSNARED_VINE_IMMUNE,100,0)" />
-        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SavingThrow(Ability.Dexterity, SourceSpellDC())" />
-        <field name="TooltipSave" type="StringTableFieldDefinition" value="Dexterity" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h24aa6ca7g37e1gab6egf839ge05b6c0ddfa8" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2e1cbe7agdf4dgf43fgccd0g2c99343024ab" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(4)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="Tag(STAT_PEN_SPEED_10);UnlockSpell(Shout_EntangleEscape);" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" clear_inherited_value="true" value="" enumeration_type_name="StatusEvent" version="1" />
+        <field name="TooltipSave" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="FreezeDuration" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="0537da6a-1a29-4d73-b8f1-cdd108af24e3" />
+        <field name="Name" type="NameTableFieldDefinition" value="ENSNARED_VINES_CRIT" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5270043e-c7e3-4a53-bdf9-84c80deb8f15" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h6782d519g0f1eg9279g08acg87b51285089a" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1eee9b7cgfa3eg64b4g464fga5d1d0cd6b33" version="1" />
+        <field name="StackId" type="StringTableFieldDefinition" value="ENSNARED_CRIT" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResourceBlock(Movement);Attribute(Grounded);" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="36501a64-6d31-42aa-94f1-ef5f2fedba4c" />
+        <field name="Name" type="NameTableFieldDefinition" value="ENSNARED_VINES_APPLY" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="OnApplyRoll" type="RollConditionsTableFieldDefinition" value="not SavingThrow(Ability.Dexterity, GetDCStatusDuration('ENSNARED_VINES_DC'));" />
+        <field name="OnApplySuccess" type="FunctorsTableFieldDefinition" value="IF(not HasStatus('ENSNARED_VINES')):ApplyStatus(ENSNARED_VINES,100,-1);IF(SaveCrit()):ApplyStatus(ENSNARED_VINES_CRIT,100,1)" />
+        <field name="StackId" type="StringTableFieldDefinition" value="ENSNARED_VINES_APPLY" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
+        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(ENSNARED_VINES)" />
+        <field name="OnTickRoll" type="RollConditionsTableFieldDefinition" value="not SavingThrow(Ability.Dexterity, GetDCStatusDuration('ENSNARED_VINES_DC'));" />
+        <field name="OnTickSuccess" type="FunctorsTableFieldDefinition" value="IF(not HasStatus('ENSNARED_VINES')):ApplyStatus(ENSNARED_VINES,100,-1);IF(SaveCrit()):ApplyStatus(ENSNARED_VINES_CRIT,100,1)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="he1aad06fg97c7g93ebgee3cgd5025c2a359f" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b0a4bc22-78ee-43be-bc53-0d25bdf2161e" />
+        <field name="Name" type="NameTableFieldDefinition" value="ENSNARED_VINES_DC" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="9b68e3d9-faaa-47f5-8e26-ca2b0895e80d" />
+        <field name="StackId" type="StringTableFieldDefinition" value="ENSNARED_VINES_DC" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12747,9 +12819,11 @@
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb9750553gebe3gdabcg18e0gfab208c7144c" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="5" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ProtectionFromEnergy_Acid" />
-        <field name="StackId" type="StringTableFieldDefinition" value="ResistEnergy_Acid" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
-        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(ACI_RESIST_INPUT,100,5)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(ACI_RESIST_INPUT,100,5)" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="c5ceb937-ffc1-4a59-b30a-612427ad9d99" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12758,9 +12832,11 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Cold_Rank2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hcf525e94g429bg0775g6287g018a520c5b3b" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ProtectionFromEnergy_Cold" />
-        <field name="StackId" type="StringTableFieldDefinition" value="ResistEnergy_Cold" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="12a2fffb-974b-4748-9fba-8aa91d549188" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(CLD_RESIST_INPUT,100,5)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(CLD_RESIST_INPUT,100,5)" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="738ee96b-a33a-4c31-8f8b-3d8d83baae2d" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12769,9 +12845,11 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Lightning_Rank2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h71db1a4fg360eg2696g2648g5e51dd25290d" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ProtectionFromEnergy_Lightning" />
-        <field name="StackId" type="StringTableFieldDefinition" value="ResistEnergy_Lightning" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="12a2fffb-974b-4748-9fba-8aa91d549188" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(LGT_RESIST_INPUT,100,5)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(LGT_RESIST_INPUT,100,5)" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="09bc938a-1e91-4fe1-9f84-884d2505183c" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12780,9 +12858,11 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Fire_Rank2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hcff424b3g26c6ga6feg3f1agf0ac6c1ea491" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ProtectionFromEnergy_Fire" />
-        <field name="StackId" type="StringTableFieldDefinition" value="ResistEnergy_Fire" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="12a2fffb-974b-4748-9fba-8aa91d549188" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(FIR_RESIST_INPUT,100,5)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(FIR_RESIST_INPUT,100,5)" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="45b477a4-44fc-43c5-bfac-002c84cfa35e" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12791,9 +12871,11 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Thunder_Rank2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hcf162688g5e6eg2389g977fg3f14a6ebce90" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ProtectionFromEnergy_Thunder" />
-        <field name="StackId" type="StringTableFieldDefinition" value="ResistEnergy_Thunder" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="12a2fffb-974b-4748-9fba-8aa91d549188" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(THN_RESIST_INPUT,100,5)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(THN_RESIST_INPUT,100,5)" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="3a1a90b4-a550-4245-ba18-ed06328eb0ee" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12802,8 +12884,9 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Acid_Rank4" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0d58d478gdb9egaa85g00c8g5ef7d4023a56" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="10" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="12a2fffb-974b-4748-9fba-8aa91d549188" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(ACI_RESIST_INPUT,100,10)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(ACI_RESIST_INPUT,100,10)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12812,8 +12895,9 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Cold_Rank4" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd743e7cfge6c3gf6c1g5e01ga3ce5f9149d1" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="10" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="30423b31-8b90-4f56-b1c4-31d1779a9a29" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(CLD_RESIST_INPUT,100,10)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(CLD_RESIST_INPUT,100,10)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12822,8 +12906,9 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Lightning_Rank4" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7d425b18ge1a9g20a6gade5ga43368ccbbc0" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="10" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="8902bbf6-d623-4836-81af-8ced85e918bf" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(LGT_RESIST_INPUT,100,10)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(LGT_RESIST_INPUT,100,10)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12832,8 +12917,9 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Fire_Rank4" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hfe34a698gf069g9b64g1ed6gcf6e10dcf06e" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="10" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="d3b750b2-6223-44c2-9147-1a86b97bb354" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(FIR_RESIST_INPUT,100,10)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(FIR_RESIST_INPUT,100,10)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12842,8 +12928,9 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Thunder_Rank4" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd8900a78g9452gaca7gd536gf87ad25059fa" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="10" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="11c4847d-4e5e-46e6-b51d-249d8e04ec2b" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(THN_RESIST_INPUT,100,10)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(THN_RESIST_INPUT,100,10)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -18716,7 +18803,7 @@
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="InitiateCombat;BringIntoCombat;DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StillAnimationType" type="EnumerationTableFieldDefinition" value="Blinded" enumeration_type_name="StatusAnimationType" version="1" />
         <field name="StillAnimationPriority" type="EnumerationTableFieldDefinition" value="Blinded" enumeration_type_name="StillAnimPriority" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResourceConsumeMultiplier(Movement, 2,0);MovementSpeedLimit(Walk);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResourceConsumeMultiplier(Movement, 2,0);MovementSpeedLimit(Walk);Attribute(Grounded);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
