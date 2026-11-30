@@ -334,17 +334,6 @@ function SpellIgnoresRestrained()
 	return ConditionResult(true)
 end
 
-function EscapeHoldTarget()
-	-- Grab/restrain store a status source, so pair victim -> holder.
-	-- Vanilla garrote/ensnare do not (no TickingWithSource), so source-paired
-	-- HasAnyStatus always fails and the UI shows CE_Status_GRABBED_False.
-	local grabbed = HasAnyStatus({'GRABBED','RESTRAINED_2E'}, {}, {}, context.Source, context.Target)
-	local garroted = HasAnyStatus({'GARROTE_TARGET','GARROTE_TARGET_HUMANOID','GARROTE_TARGET_RESTRAINED','MAG_GARROTE_TARGET','MAG_GARROTE_TARGET_HUMANOID'}, {}, {}, context.Source)
-	local garroting = HasAnyStatus({'GARROTE_SOURCE','GARROTE_SOURCE_HUMANOID','MAG_GARROTE_SOURCE'}, {}, {}, context.Target)
-	local snared = HasAnyStatus({'ENSNARED','ENSNARING_STRIKE','ENSNARING_STRIKE_2','ENSNARING_STRIKE_3','BOLA','NET'}, {}, {}, context.Source)
-	return ConditionResult((grabbed | (garroted & garroting) | snared).Result)
-end
-
 -- Weapons
 
 function WeaponDieSizeNum(num)
@@ -758,7 +747,7 @@ end
 
 function DemoralizeDC()
 	local willDC = WillDC(context.Target)
-	if not (LinguisticSpell(context.Target).Result and LinguisticSpell(context.Source).Result) and not (HasPassive('IntimidatingProwess',context.Source).Result or HasPassive('IntimidatingGlare',context.Source).Result) then
+	if (not LinguisticSpell(context.Target).Result or not LinguisticSpell(context.Source).Result) and not (HasPassive('IntimidatingProwess',context.Source).Result or HasPassive('IntimidatingGlare',context.Source).Result) then
 		willDC = willDC + 4
 	end
 	return willDC
@@ -842,54 +831,6 @@ function GetBestSkillCheck(dc)
 	end
 	
 	return SkillCheck(Skill[preferred_skill],dc)
-end
-
--- PF2e Escape: Athletics, Acrobatics, or unarmed strike modifier; use the highest.
-function UnarmedStrikeModifier(source)
-	source = source or context.Source
-	local bonus = source.ProficiencyBonus + math.max(GetModifier(source.Strength), GetModifier(source.Dexterity))
-	if HasPassive('WeaponLegend', source).Result then
-		bonus = bonus + 6
-	elseif HasPassive('WeaponMaster', source).Result then
-		bonus = bonus + 4
-	elseif HasPassive('WeaponExpert', source).Result then
-		bonus = bonus + 2
-	end
-	if HasPassive('UnarmedABP_Rank2', source).Result then
-		bonus = bonus + 2
-	elseif HasPassive('UnarmedABP', source).Result and source.Level > 1 then
-		bonus = bonus + 1
-	end
-	if Tagged('STAT_BON_2ATTACK', source).Result then
-		bonus = bonus + 2
-	elseif Tagged('STAT_BON_1ATTACK', source).Result then
-		bonus = bonus + 1
-	end
-	if Tagged('STAT_PEN_2ATTACK', source).Result then
-		bonus = bonus - 2
-	elseif Tagged('STAT_PEN_1ATTACK', source).Result then
-		bonus = bonus - 1
-	end
-	-- ponytail: skips wrap/item RollBonus that only applies to unarmed attack spells; fold those in if Escape underperforms vs a fist Strike.
-	return bonus
-end
-
-function EscapeCheck(dc)
-	local source = context.Source
-	local athletics = source.GetPassiveSkill(Skill.Athletics)
-	local acrobatics = source.GetPassiveSkill(Skill.Acrobatics)
-	local unarmed = UnarmedStrikeModifier(source)
-	local skill_name = 'Athletics'
-	local skill_mod = athletics
-	if acrobatics > athletics then
-		skill_name = 'Acrobatics'
-		skill_mod = acrobatics
-	end
-	if unarmed > skill_mod then
-		-- SkillCheck cannot roll unarmed; equivalent to d20+unarmed vs original DC.
-		return SkillCheck(Skill[skill_name], dc - (unarmed - skill_mod))
-	end
-	return SkillCheck(Skill[skill_name], dc)
 end
 
 function WeaponSpec(passive)
@@ -1749,47 +1690,6 @@ function HasWeaponDamageDice3(weapon)
 	return Tagged('WPN_RUNE_STRIKING_GREATER',weapon)
 end
 
-function WouldBeCriticalHit()
-	-- ponytail: engine nat-20 sets RollCritical before CheckCriticalTen can see +10; IsCritical covers guaranteed crits.
-	if context.InterruptedRoll ~= nil and context.InterruptedRoll.RollCritical == RollCritical.Success then
-		return ConditionResult(true)
-	end
-	return CheckCriticalTen(10) | IsCritical()
-end
-
-function GreaterFortificationSucceeded()
-	local roll = math.ceil(GetStatusDuration("GREATER_FORTIFICATION_ROLL", context.Observer))
-	return ConditionResult(roll >= 14)
-end
-
--- ponytail: OnPostRoll CriticalHit Never is too late; SetRoll demotes like Mirror Image. Ceiling: KeepHit only covers the nat-20 exact-hit clamp.
-function FortificationDesiredFace()
-	local roll = context.InterruptedRoll
-	local mods = roll.Total - roll.NaturalRoll
-	local desired = roll.Difficulty - mods
-	if desired > 19 then
-		desired = 19
-	elseif desired < 2 then
-		desired = 2
-	end
-	return desired
-end
-
-function FortificationSetRoll(n)
-	if context.InterruptedRoll == nil then
-		return ConditionResult(false)
-	end
-	return ConditionResult(FortificationDesiredFace() == n)
-end
-
-function FortificationKeepHit()
-	if context.InterruptedRoll == nil then
-		return ConditionResult(false)
-	end
-	local mods = context.InterruptedRoll.Total - context.InterruptedRoll.NaturalRoll
-	return ConditionResult((context.InterruptedRoll.Difficulty - mods) > 19)
-end
-
 function CheckCriticalTen(max, entity)
 	local entity = entity or context.Target
 	local max = max or 0
@@ -2155,7 +2055,7 @@ function Attack2e(attackType, adv, dis, source, sourcePos, target, targetPos)
 		attack = Attack(attackType)
 	end
 	local realChance = attack.Chance
-	if IsHiddenFromAttacker(context.Target, context.Source).Result or IsBlindedViewer(context.Source).Result then
+	if HasStatus('HIDDEN_NPC', context.Target).Result then
 		realChance = realChance * 0.5
 	elseif IsConcealedTo(context.Target, context.Source, false).Result then
 		realChance = realChance * 0.8
@@ -2305,23 +2205,4 @@ function SacredBeastsGodsCheck(type)
 	local lists = { ["Piercing"] = {'BAHAMUT', 'BHAAL', 'KELEMVOR', 'LADUGUER', 'LOLTH', 'MIELIKKI', 'MYRKUL', 'OGHMA', 'SELUNE', 'SHAR', 'TALOS', 'DRUID'}, ["Slashing"] = {'BANE', 'GRUUMSH', 'TEMPUS', 'TIAMAT', 'TYR', 'UMBERLEE_PRIESTEST', 'VLAAKITH'}, ["Bludgeoning"] = {'CORELLONLARETHIAN', 'EILISTRAEE', 'GARLGLITTERGOLD', 'HELM', 'ILMATER', 'LATHANDER', 'MORADIN', 'MYSTRA', 'TYMORA', 'YONDALLA'}}
 
 	return HasAnyTags(lists[type], context.Source)
-end
-
--- PF2e Sanctuary: the DC comes from whoever cast it (the cause of the
--- SANCTUARY status), found among the warded creature and its nearby allies.
-function SanctuaryDC(warded)
-	warded = warded or context.Observer
-	local caster = warded
-	if not HasStatus('SANCTUARY', warded, warded).Result then
-		local allies = GetAlliesWithinRange(50, warded, warded)
-		if allies ~= nil and allies.Allies ~= nil then
-			for _, ally in ipairs(allies.Allies) do
-				if HasStatus('SANCTUARY', warded, ally).Result then
-					caster = ally
-					break
-				end
-			end
-		end
-	end
-	return math.max(CalculateSpellDC(Ability.Wisdom, caster), CalculateSpellDC(Ability.Intelligence, caster), CalculateSpellDC(Ability.Charisma, caster))
 end
