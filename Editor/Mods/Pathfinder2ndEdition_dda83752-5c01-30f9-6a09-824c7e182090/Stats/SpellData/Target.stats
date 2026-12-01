@@ -299,6 +299,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="e753cc29-30b7-422d-8781-2ea2393afe1b" />
         <field name="Name" type="NameTableFieldDefinition" value="EscapeGrapple_Container" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="" />
         <field name="TargetCeiling" type="StringTableFieldDefinition" value="0" />
         <field name="TargetFloor" type="StringTableFieldDefinition" value=".25" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="12" />
@@ -320,8 +321,6 @@
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="PhysicalDamage" enumeration_type_name="HitAnimationType" version="1" />
         <field name="AnimationIntentType" type="EnumerationTableFieldDefinition" value="Aggressive" enumeration_type_name="SpellAnimationIntentType" version="1" />
         <field name="PrepareSound" type="StringTableFieldDefinition" value="Generic_GeneralAction_Start" />
-        <field name="PreviewCursor" type="EnumerationTableFieldDefinition" value="Melee" enumeration_type_name="CursorMode" version="1" />
-        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -359,7 +358,7 @@
         <field name="SpellSoundMagnitude" type="EnumerationTableFieldDefinition" value="Small" enumeration_type_name="SpellSoundMagnitude" version="1" />
         <field name="Sheathing" type="EnumerationTableFieldDefinition" value="Sheathed" enumeration_type_name="SpellSheathing" version="1" />
         <field name="TooltipSpellDCAbilities" type="EnumerationListTableFieldDefinition" value="Strength" enumeration_type_name="AbilityFlags" version="1" />
-        <field name="Owner" type="CommentTableFieldDefinition" value="Deprecated" />
+        <field name="Owner" type="CommentTableFieldDefinition" value="Restrained is removed directly because it seemed to be bugged. This should only be an issue if PCs are grabbed by multiple NPCs at once." />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -372,7 +371,6 @@
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="ha111b4b6g0a9fg4978g9a53g96ded7ac2299" version="1" />
         <field name="TooltipSpellDCAbilities" type="EnumerationListTableFieldDefinition" value="Dexterity" enumeration_type_name="AbilityFlags" version="1" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="6c54f547-bd4d-4895-b85e-4fa963ffcc42" />
-        <field name="Owner" type="CommentTableFieldDefinition" value="Deprecated" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -384,7 +382,7 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h5b55f76egca8ag3406g3ee8g51c5e1d9b841" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd8e86b9bg0f69g86bdg86fag441453f1a58b" version="1" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="6c54f547-bd4d-4895-b85e-4fa963ffcc42" />
-        <field name="Owner" type="CommentTableFieldDefinition" value="Deprecated" />
+        <field name="Owner" type="CommentTableFieldDefinition" value="Note that this is not enabled because i am yet to find a way to get the DC of the cause rolled against an unarmed attack." />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -2849,7 +2847,7 @@
         <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="b205bf60-d55b-4eb6-a4cf-091b8ccbaf9a" />
         <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="b2af7595-7aca-4d9d-92a6-68065515810b" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(SELF,LIGHT_PF2_CASTER,100,-1);" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(SELF,LIGHT_PF2_CASTER,100,-1);IF(Character()):ApplyStatus(LIGHT_PF2,100,-1);GROUND:IF(not Character()):Summon(f7022e4f-0e9e-412b-a05d-768c968b7fb6,-1,,,,LIGHT_PF2);" />
         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="16" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="ConcentrateSpell();" />
         <field name="AoEConditions" type="StringTableFieldDefinition" value="Character() and not Character();" />
@@ -2861,6 +2859,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="2c5af24d-a024-4695-98fe-d01309dcbf34" />
         <field name="Name" type="NameTableFieldDefinition" value="Light_Sustain" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="IF(Character()):ApplyStatus(LIGHT_PF2,100,-1);GROUND:IF(not Character()):Summon(f7022e4f-0e9e-412b-a05d-768c968b7fb6,-1,,,,LIGHT_PF2);" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="48" />
         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="16" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="ConcentrateSpell();" />
@@ -16071,8 +16070,6 @@
         <field name="Using" type="BaseClassTableFieldDefinition" value="ef279ab3-1c9f-4a5b-9302-de4c8ac43c5f" />
         <field name="Level" type="IntegerTableFieldDefinition" value="2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h4de6d12ege3abg5e8egb1d3g9187ba37f111" version="1" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="ConcentrateSpell();" />
-        <field name="AoEConditions" type="StringTableFieldDefinition" value="not Grounded() and Character();" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -22421,14 +22418,9 @@
         <field name="UUID" type="IdTableFieldDefinition" value="8038c43b-cfb6-4348-aa13-5404a0a37a8d" />
         <field name="Name" type="NameTableFieldDefinition" value="EscapeSlither_Container" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e753cc29-30b7-422d-8781-2ea2393afe1b" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_EscapeSlither_Athletics;Target_EscapeSlither_Acrobatics;" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h70db4759g2fefgd454g9076gc764be87d797" version="1" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="RemoveStatus(SLITHER_GRABBED);" />
-        <field name="SpellRoll" type="StringTableFieldDefinition" value="EscapeCheck(GetDCStatusDuration('SLITHER_DC'));" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="RemoveStatus(SLITHER_GRAPPLING);AI_ONLY:IF(not HasStatus('MAP_PENALTY_3RD', context.Source) and not HasStatus('MAP_PENALTY_2ND', context.Source)):GainTemporaryHitPoints(30);AI_ONLY:GainTemporaryHitPoints(5);" />
-        <field name="SpellFail" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Self() and HasAnyStatus({'SLITHER_RESTRAINED','SLITHER_GRABBED'},{},{},context.Source,context.Target) and AttackSpell() and SpellIgnoresRestrained();" />
-        <field name="PreviewCursor" type="EnumerationTableFieldDefinition" value="Melee" enumeration_type_name="CursorMode" version="1" />
-        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -22443,7 +22435,6 @@
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hfb866277g544egb6c5gb967g203c1190b7a7" version="1" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="RemoveStatus(SLITHER_GRABBED);" />
         <field name="SpellFail" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
-        <field name="Owner" type="CommentTableFieldDefinition" value="Deprecated" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -22458,7 +22449,6 @@
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h986e6528g6b1bg9497gf7abg530149ba60aa" version="1" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="RemoveStatus(SLITHER_GRABBED);" />
         <field name="SpellFail" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
-        <field name="Owner" type="CommentTableFieldDefinition" value="Deprecated" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
