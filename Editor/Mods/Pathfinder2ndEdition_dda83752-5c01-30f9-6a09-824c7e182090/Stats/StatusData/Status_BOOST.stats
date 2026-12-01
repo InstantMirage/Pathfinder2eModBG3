@@ -348,6 +348,33 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7e0ac7c4-e10a-4f36-a769-87560053a3a3" />
+        <field name="Name" type="NameTableFieldDefinition" value="CircumstancePenalty1FortSaves" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="2f434ec9-180f-4798-b8b6-33e26ff295da" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h681ae752gdf27ged74g7732gd380b32985b3" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h91b3518cg4eceg97b1geabfg610e9f08fadf" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Debuff" />
+        <field name="StackId" type="StringTableFieldDefinition" value="CIRCUMSTANCE_PENALTY_FORTSAVES" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="RollBonus(SavingThrow,-1,Constitution);" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="not Tagged('CIRC_PEN_1FORT')" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="88467fbf-c6f1-434d-a2f6-a650289946a6" />
+        <field name="Name" type="NameTableFieldDefinition" value="CircumstancePenalty2FortSaves" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="1f4407fa-48d9-42d6-9217-3c822c3cb9b4" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h67e15b86g2a38gd58eg3a4bg9bf12d6bd647" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h63d4d42cgc8deg45d4g5096ga5b92749384c" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Debuff" />
+        <field name="StackId" type="StringTableFieldDefinition" value="CIRCUMSTANCE_PENALTY_FORTSAVES" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="RollBonus(SavingThrow,-2,Constitution);" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="not Tagged('CIRC_PEN_2FORT')" />
+        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="IF(Tagged('CIRC_PEN_1FORT')):ApplyStatus(CircumstancePenalty1FortSaves,100,-1)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="e385fdc1-0174-44b6-9b67-3a2f426021ca" />
         <field name="Name" type="NameTableFieldDefinition" value="CircumstanceBonus1ReflexSaves" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="2f434ec9-180f-4798-b8b6-33e26ff295da" />
@@ -2662,7 +2689,6 @@
         <field name="Name" type="NameTableFieldDefinition" value="GREATER_FORTIFICATION_FAIL" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h8e2c4a70g1b39g4d82gae14g6c7d8e9f0a21" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_HeavyArmorMaster" />
-        <field name="FormatColor" type="EnumerationTableFieldDefinition" value="Malus" enumeration_type_name="FormatStringColor" version="1" />
         <field name="StackId" type="StringTableFieldDefinition" value="GREATER_FORTIFICATION_OVERHEAD" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
@@ -4476,14 +4502,14 @@
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1)" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_Condition" enumeration_type_name="StatusGroupFlags" version="1" />
         <field name="SplatterBloodAmount" type="FloatTableFieldDefinition" value="1" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1,Slashing)" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="TooltipSave" type="StringTableFieldDefinition" value="RollDieAgainstDC(DiceType.d20,15)" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="InitiateCombat" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="OnApplyConditions" type="StringTableFieldDefinition" value="not IsImmuneToStatus('BLEEDING')" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h335ac0ffgf5d4gc42ag993bg5782b2513ec9" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7ec186ebgddaag048ag8b00gb2621832c6f6" version="3" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7ec186ebgddaag048ag8b00gb2621832c6f6" version="5" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -4491,7 +4517,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="86c956e7-40b2-459d-9968-17c47065cb1a" />
         <field name="Name" type="NameTableFieldDefinition" value="BLEEDING_2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3afd546c-6695-483f-9a61-f4feb91e64a8" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2,Slashing)" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
         <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(2);" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(2);" />
@@ -4502,7 +4528,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="9f573e88-b1e3-4ca8-af0a-44f19d93afe2" />
         <field name="Name" type="NameTableFieldDefinition" value="BLEEDING_3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3afd546c-6695-483f-9a61-f4feb91e64a8" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(3)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(3,Slashing)" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="3" />
         <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3);" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(3);" />
@@ -4513,7 +4539,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="205075b9-b718-42bd-80b7-86c5e9296f95" />
         <field name="Name" type="NameTableFieldDefinition" value="BLEEDING_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3afd546c-6695-483f-9a61-f4feb91e64a8" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(4)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(4,Slashing)" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="4" />
         <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4);" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(4);" />
@@ -4524,7 +4550,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="08531d07-cb4a-4c70-8fa6-029087dea4e7" />
         <field name="Name" type="NameTableFieldDefinition" value="BLEEDING_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3afd546c-6695-483f-9a61-f4feb91e64a8" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(5)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(5,Slashing)" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="5" />
         <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(5);" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(5);" />
@@ -4535,7 +4561,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="4ebbcb66-7c3c-4638-8efb-13b5d3b803e4" />
         <field name="Name" type="NameTableFieldDefinition" value="BLEEDING_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3afd546c-6695-483f-9a61-f4feb91e64a8" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(6)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(6,Slashing)" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="6" />
         <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6);" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(6);" />
@@ -6892,9 +6918,11 @@
         <field name="Name" type="NameTableFieldDefinition" value="LOOSE_TIMES_ARROW" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e31f1a64-929c-4b52-830f-6f701aecbecc" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="ha467c4c5g7b09gecb5gf36fge2e1062577d4" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hce76062dge8b3gf188gd7c0g19df918fe145" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hce76062dge8b3gf188gd7c0g19df918fe145" version="2" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(LOOSE_TIMES_ACTION,100,1)" />
         <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(LOOSE_TIMES_ACTION)" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="TickingWithSource" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -6904,8 +6932,9 @@
         <field name="Using" type="BaseClassTableFieldDefinition" value="c56c23c5-3cc7-445b-ab69-018b8001faf0" />
         <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(LooseTimesArrowSpellCheck(),ModifyUseCosts(Replace,ActionPoint,0,0,ActionPoint),ModifyIconGlow(),ModifyTooltipDescription());" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h1aaae8cfg8848g11ecg776egb796816d6bbc" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb135760dg47d6gafe4ga9c4g46d7d6033725" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92af4844g3958gaac6g38deg049a6d953219" version="1" />
         <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="LooseTimesArrowSpellCheck()" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -8208,7 +8237,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="ccdea1c2-ad45-42da-b5e5-8e34053b1ea1" />
         <field name="Name" type="NameTableFieldDefinition" value="FRIGHTENED" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h56b32258g67e6gb6fagab7dg8448476d242c" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h0cf74499g962cg6951gae46gbb78cbd7063a" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h0cf74499g962cg6951gae46gbb78cbd7063a" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Status_Frightened" />
         <field name="FormatColor" type="EnumerationTableFieldDefinition" value="White" enumeration_type_name="FormatStringColor" version="1" />
         <field name="StillAnimationType" type="EnumerationTableFieldDefinition" value="Frightened" enumeration_type_name="StatusAnimationType" version="1" />
@@ -8449,6 +8478,7 @@
         <field name="Using" type="BaseClassTableFieldDefinition" value="e3a42e3a-760a-405b-85b4-9cccdc002041" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h42a02633g835bge811g79f2ge28502f427ac" version="1" />
         <field name="Boosts" type="StringTableFieldDefinition" value="ActionResourceBlock(Movement);Attribute(Grounded);UnlockSpell(Shout_ImpalingSpikeEscape_Athletics);Tag(OFF_GUARD);" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -9872,10 +9902,53 @@
         <field name="Name" type="NameTableFieldDefinition" value="ENSNARED_VINES" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="f4078f78-c7be-4bea-b449-a173313bbb38" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_Restrained;SG_Condition;SG_Surface" enumeration_type_name="StatusGroupFlags" version="1" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h24aa6ca7g37e1gab6egf839ge05b6c0ddfa8" version="1" />
-        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(ENSNARED_VINE_IMMUNE,100,0)" />
-        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SavingThrow(Ability.Dexterity, SourceSpellDC())" />
-        <field name="TooltipSave" type="StringTableFieldDefinition" value="Dexterity" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h24aa6ca7g37e1gab6egf839ge05b6c0ddfa8" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2e1cbe7agdf4dgf43fgccd0g2c99343024ab" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(4)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="Tag(STAT_PEN_SPEED_10);UnlockSpell(Shout_EntangleEscape);" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" clear_inherited_value="true" value="" enumeration_type_name="StatusEvent" version="1" />
+        <field name="TooltipSave" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="FreezeDuration" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="StackId" type="StringTableFieldDefinition" value="ENSNARED_VINES" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="0537da6a-1a29-4d73-b8f1-cdd108af24e3" />
+        <field name="Name" type="NameTableFieldDefinition" value="ENSNARED_VINES_CRIT" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5270043e-c7e3-4a53-bdf9-84c80deb8f15" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h6782d519g0f1eg9279g08acg87b51285089a" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1eee9b7cgfa3eg64b4g464fga5d1d0cd6b33" version="1" />
+        <field name="StackId" type="StringTableFieldDefinition" value="ENSNARED_VINES_CRIT" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResourceBlock(Movement);Attribute(Grounded);" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="36501a64-6d31-42aa-94f1-ef5f2fedba4c" />
+        <field name="Name" type="NameTableFieldDefinition" value="ENSNARED_VINES_APPLY" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="OnApplyRoll" type="RollConditionsTableFieldDefinition" value="not SavingThrow(Ability.Dexterity, GetDCStatusDuration('ENSNARED_VINES_DC'));" />
+        <field name="OnApplySuccess" type="FunctorsTableFieldDefinition" value="IF(not HasStatus('ENSNARED_VINES')):ApplyStatus(ENSNARED_VINES,100,-1);IF(SaveCrit()):ApplyStatus(ENSNARED_VINES_CRIT,100,1)" />
+        <field name="StackId" type="StringTableFieldDefinition" value="ENSNARED_VINES_APPLY" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
+        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(ENSNARED_VINES)" />
+        <field name="OnTickRoll" type="RollConditionsTableFieldDefinition" value="not SavingThrow(Ability.Dexterity, GetDCStatusDuration('ENSNARED_VINES_DC'));" />
+        <field name="OnTickSuccess" type="FunctorsTableFieldDefinition" value="IF(not HasStatus('ENSNARED_VINES')):ApplyStatus(ENSNARED_VINES,100,-1);IF(SaveCrit()):ApplyStatus(ENSNARED_VINES_CRIT,100,1)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="he1aad06fg97c7g93ebgee3cgd5025c2a359f" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b0a4bc22-78ee-43be-bc53-0d25bdf2161e" />
+        <field name="Name" type="NameTableFieldDefinition" value="ENSNARED_VINES_DC" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="9b68e3d9-faaa-47f5-8e26-ca2b0895e80d" />
+        <field name="StackId" type="StringTableFieldDefinition" value="ENSNARED_VINES_DC" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -10835,7 +10908,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="75808f3e-8e76-438c-97c3-b9e9a696f0a6" />
         <field name="Name" type="NameTableFieldDefinition" value="SPIRIT_FAMILIAR_SOURCE" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
-        <field name="AuraRadius" type="StringTableFieldDefinition" value="6" />
+        <field name="AuraRadius" type="IntegerTableFieldDefinition" value="6" />
         <field name="AuraStatuses" type="StringTableFieldDefinition" value="IF(Character()):ApplyStatus(SPIRIT_FAMILIAR_IN_RANGE,100,0)" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="ca600bf6-3845-44d5-a9dc-b327661babb8" />
@@ -10863,7 +10936,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="57c3b808-b4d4-4836-b1a6-62fd789578ce" />
         <field name="Name" type="NameTableFieldDefinition" value="STITCHED_FAMILIAR_SOURCE" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
-        <field name="AuraRadius" type="StringTableFieldDefinition" value="9" />
+        <field name="AuraRadius" type="IntegerTableFieldDefinition" value="9" />
         <field name="AuraStatuses" type="StringTableFieldDefinition" value="IF(Character()):ApplyStatus(STITCHED_FAMILIAR_IN_RANGE,100,0)" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="ca600bf6-3845-44d5-a9dc-b327661babb8" />
@@ -10891,7 +10964,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="2ea30f63-cb08-4e4e-9254-84e8ccb27729" />
         <field name="Name" type="NameTableFieldDefinition" value="SPIRIT_FAMILIAR_HEAL_SOURCE" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
-        <field name="AuraRadius" type="StringTableFieldDefinition" value="9" />
+        <field name="AuraRadius" type="IntegerTableFieldDefinition" value="9" />
         <field name="AuraStatuses" type="StringTableFieldDefinition" value="IF(Character()):ApplyStatus(SPIRIT_FAMILIAR_HEAL_RANGE,100,0)" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
@@ -11899,7 +11972,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="a8145cb8-348f-42bc-9ff8-ec49ffeff75e" />
         <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h2d99a35eg4eb9g446ag4522gd7e7105e58eb" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he1f7d785ge759g75f8g3a85gd16d709f2514" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h095e97b6g2389g148dg1510gd3ba3b738f08" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Status_Acid" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_External" enumeration_type_name="HitAnimationType" version="1" />
         <field name="SoundStart" type="StringTableFieldDefinition" value="Misc_Status_Acid_Enter" />
@@ -11910,12 +11983,13 @@
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
         <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="RollDieAgainstDC(DiceType.d20,15)" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnTurn" enumeration_type_name="StatusEvent" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(1d6,Acid)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(1d6,Acid,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1d6,Acid,Magical)" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="InitiateCombat" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="4ca0dc53-1568-4bfd-8680-67086fea6451" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_Condition;SG_Helpable_Condition" enumeration_type_name="StatusGroupFlags" version="1" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="4" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1d6,Acid)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -11923,10 +11997,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="b485d2dc-984f-40e3-9369-678b69003f6a" />
         <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="a8145cb8-348f-42bc-9ff8-ec49ffeff75e" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7beb9f1fg1ea4g46c6g8a0bg57979c9712c6" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(2d6,Acid)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(2d6,Acid,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(2d6,Acid,Magical)" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="8" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="7" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2d6,Acid)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -11934,10 +12008,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="56c1ce5a-b337-4ade-95e2-785aac239724" />
         <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="a8145cb8-348f-42bc-9ff8-ec49ffeff75e" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc0673df7g1015g5815g593fg7e866f2c3b3f" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3d6,Acid)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3d6,Acid,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(3d6,Acid,Magical)" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="12" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="11" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(3d6,Acid)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -11945,9 +12019,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="9b24046a-71cf-421c-bbf1-8e925022d982" />
         <field name="Name" type="NameTableFieldDefinition" value="DivineImmolationBurning_Rank6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3168fa74-b0f7-4273-9dc6-f5a864e65021" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="ha343e683g5d77g30bdg92c5g6648d65a0d4e" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3d6,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3d6,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(3d6,Fire,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(3d6,Fire)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="11" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -11955,9 +12030,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="db07ec7b-a289-495b-a165-7e721ac17305" />
         <field name="Name" type="NameTableFieldDefinition" value="DivineImmolationBurning_Rank6_Double" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="9b24046a-71cf-421c-bbf1-8e925022d982" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hedc52a80ged41g3de7g8bfcgcb0b316ab7a7" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6d6,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6d6,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage((3d6)*2,Fire,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(6d6,Fire)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="21" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -11965,7 +12041,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="3168fa74-b0f7-4273-9dc6-f5a864e65021" />
         <field name="Name" type="NameTableFieldDefinition" value="BlisteringInvectiveBurning_Rank2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf4a86233gc412gbbffgec50g09e449ad3ed5" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf5e553d9g79c1ge816g12c2g1fe4bd72e38c" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf5e553d9g79c1ge816g12c2g1fe4bd72e38c" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Status_Burning" />
         <field name="FormatColor" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="FormatStringColor" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_External" enumeration_type_name="HitAnimationType" version="1" />
@@ -11983,6 +12059,8 @@
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_Light;SG_Helpable_Condition;SG_Condition" enumeration_type_name="StatusGroupFlags" version="1" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="2156dd48-f83b-4060-9a4e-cab994da8857" />
         <field name="OnApplyConditions" type="StringTableFieldDefinition" value="not IsImmuneToStatus('BURNING')" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2d6,Fire)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="7" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -11990,9 +12068,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="792ed690-2a59-44a0-b8f0-be6ebf2be677" />
         <field name="Name" type="NameTableFieldDefinition" value="BlisteringInvectiveBurning_Rank2_Half" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3168fa74-b0f7-4273-9dc6-f5a864e65021" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h30cc5a8dg4394g67aag2333g49216dc959d6" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage((2d6)/2,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(1d6,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage((2d6)/2,Fire,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1d6,Fire)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="4" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12000,9 +12079,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="5fa463fa-0219-4201-a21d-ee3985559085" />
         <field name="Name" type="NameTableFieldDefinition" value="BlisteringInvectiveBurning_Rank2_Double" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3168fa74-b0f7-4273-9dc6-f5a864e65021" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h6ef8734fg5414gc8beg2a3dgdcc54f10d274" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4d6,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4d6,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(4d6,Fire,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(4d6,Fire)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="14" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12010,9 +12090,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="a60eea6f-b826-4cf2-854a-22ad4d56fc4b" />
         <field name="Name" type="NameTableFieldDefinition" value="BlisteringInvectiveBurning_Rank4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3168fa74-b0f7-4273-9dc6-f5a864e65021" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd7f09c03g4c9cg3875g51fag43ea3a2da952" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4d6,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4d6,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(4d6,Fire,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(4d6,Fire)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="14" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12020,9 +12101,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="9673c8b0-fb8b-4f53-9503-9556b0a48448" />
         <field name="Name" type="NameTableFieldDefinition" value="BlisteringInvectiveBurning_Rank4_Half" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="a60eea6f-b826-4cf2-854a-22ad4d56fc4b" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hed2b3bc3g904fgde00gea09g4646e24708d9" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage((4d6)/2,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(2d6,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage((4d6)/2,Fire,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2d6,Fire)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="28" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12030,9 +12112,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="c6ae16f6-2e97-4311-8660-fa0d42ae5fb3" />
         <field name="Name" type="NameTableFieldDefinition" value="BlisteringInvectiveBurning_Rank4_Double" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="a60eea6f-b826-4cf2-854a-22ad4d56fc4b" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd3d409eag8f85g6fdfg58f9gd4085c1b3a3c" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(8d6,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(8d6,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(8d6,Fire,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(8d6,Fire)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="7" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12040,9 +12123,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="8205482d-074e-459f-b9d1-c3ca961f193c" />
         <field name="Name" type="NameTableFieldDefinition" value="BlisteringInvectiveBurning_Rank6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3168fa74-b0f7-4273-9dc6-f5a864e65021" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="ha9762f3agab38g5286gb2a0g174149a7af27" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6d6,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6d6,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(8d6,Fire,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(6d6,Fire)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="21" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12050,9 +12134,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="df7e5b88-5fb9-4470-aaca-98de4b53f15a" />
         <field name="Name" type="NameTableFieldDefinition" value="BlisteringInvectiveBurning_Rank6_Half" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="8205482d-074e-459f-b9d1-c3ca961f193c" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc30a5c45g03b5g4e8cg56c0g6a1ab87fd8fd" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage((6d6)/2,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3d6,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage((8d6)/2,Fire,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(3d6,Fire)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="42" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12060,9 +12145,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="1ff3ae3f-66de-4109-bf40-f93076ef4d59" />
         <field name="Name" type="NameTableFieldDefinition" value="BlisteringInvectiveBurning_Rank6_Double" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="8205482d-074e-459f-b9d1-c3ca961f193c" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd73b92a9g207bgcbd4ga9e7g17425630275c" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(12d6,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(12d6,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(16d6,Fire,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(12d6,Fire)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="11" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12070,8 +12156,8 @@
         <field name="UUID" type="IdTableFieldDefinition" value="abc5c698-3b9d-4969-bccb-67c95da52604" />
         <field name="Name" type="NameTableFieldDefinition" value="IgnitionPersistent_Rank1" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hfd43c1d4g6085g8dc4g0901g62c3d7befc19" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="ha139a77cgdaa0g738cg8418g71a534cf34fe" version="2" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="1d4" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he9e76cdbg0d79g7712gbc09g3ee656472357" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1d4,Fire)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Status_Burning" />
         <field name="FormatColor" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="FormatStringColor" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_External" enumeration_type_name="HitAnimationType" version="1" />
@@ -12083,12 +12169,13 @@
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
         <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="PersistentFireRemove()" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnTurn;OnStatusApplied" enumeration_type_name="StatusEvent" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(1d4,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(1d4,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1d4,Fire,Magical)" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="InitiateCombat" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_Light;SG_Helpable_Condition" enumeration_type_name="StatusGroupFlags" version="1" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="2156dd48-f83b-4060-9a4e-cab994da8857" />
         <field name="OnApplyConditions" type="StringTableFieldDefinition" value="not IsImmuneToStatus('BURNING')" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="3" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12096,9 +12183,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="43d4e103-46e5-461d-a128-7b7bcc12db35" />
         <field name="Name" type="NameTableFieldDefinition" value="IgnitionPersistent_Rank2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="abc5c698-3b9d-4969-bccb-67c95da52604" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="2d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(2d4,Fire)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2d4,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(2d4,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(2d4,Fire,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="5" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12106,9 +12194,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="f8e93205-9018-45e4-8bb6-790c4c9bc83a" />
         <field name="Name" type="NameTableFieldDefinition" value="IgnitionPersistent_Rank3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="abc5c698-3b9d-4969-bccb-67c95da52604" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="3d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3d4,Fire)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(3d4,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3d4,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(3d4,Fire,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="8" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12116,9 +12205,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="c6f36b7f-af38-4a52-aa7b-658cec29f0d4" />
         <field name="Name" type="NameTableFieldDefinition" value="IgnitionPersistent_Rank4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="abc5c698-3b9d-4969-bccb-67c95da52604" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="4d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4d4,Fire)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(4d4,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4d4,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(4d4,Fire,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="10" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12126,9 +12216,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="fc587404-feaa-4350-b463-5688de4f4984" />
         <field name="Name" type="NameTableFieldDefinition" value="IgnitionPersistent_Rank5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="abc5c698-3b9d-4969-bccb-67c95da52604" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="5d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(5d4,Fire)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(5d4,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(5d4,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(5d4,Fire,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="13" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12136,9 +12227,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="e9979688-0702-4e95-b3f8-6f058b1e319a" />
         <field name="Name" type="NameTableFieldDefinition" value="IgnitionPersistent_Rank6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="abc5c698-3b9d-4969-bccb-67c95da52604" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="6d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6d4,Fire)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(6d4,Fire)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6d4,Fire,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(6d4,Fire,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="15" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12147,7 +12239,6 @@
         <field name="Name" type="NameTableFieldDefinition" value="LiveWirePersistent_Rank1" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="abc5c698-3b9d-4969-bccb-67c95da52604" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h46b0b996g3c2ag1049ge974g3668632856fb" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2b57b36ag3931g9216g5470g2d1953e59383" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Status_Shocked" />
         <field name="FormatColor" type="EnumerationTableFieldDefinition" value="Air" enumeration_type_name="FormatStringColor" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_Electric" enumeration_type_name="HitAnimationType" version="1" />
@@ -12158,10 +12249,11 @@
         <field name="SurfaceChange" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="RollDieAgainstDC(DiceType.d20,15)" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnTurn" enumeration_type_name="StatusEvent" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(1d4,Lightning)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(1d4,Lightning,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1d4,Lightning,Magical)" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_Light" enumeration_type_name="StatusGroupFlags" version="1" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="ea04f6a3-5dda-4fc5-989f-6a3d5b4b315c" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1d4,Lightning)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12169,9 +12261,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="01b2c329-d2be-41e3-a043-1176694e0777" />
         <field name="Name" type="NameTableFieldDefinition" value="LiveWirePersistent_Rank2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="0753948d-dda1-478f-9385-e733f21ec3d1" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="2d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(2d4,Lightning)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2d4,Lightning)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(2d4,Lightning,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(2d4,Lightning,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="5" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12179,9 +12272,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="93e562b0-56dc-4ba9-ae43-9e4481978fbb" />
         <field name="Name" type="NameTableFieldDefinition" value="LiveWirePersistent_Rank3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="0753948d-dda1-478f-9385-e733f21ec3d1" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="3d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3d4,Lightning)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(3d4,Lightning)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3d4,Lightning,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(3d4,Lightning,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="8" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12189,9 +12283,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="67214557-d9f1-4dea-973b-905d048f59a3" />
         <field name="Name" type="NameTableFieldDefinition" value="LiveWirePersistent_Rank4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="0753948d-dda1-478f-9385-e733f21ec3d1" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="4d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4d4,Lightning)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(4d4,Lightning)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4d4,Lightning,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(4d4,Lightning,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="10" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12199,9 +12294,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="da93a2a6-c43e-40b2-8ac8-040355536184" />
         <field name="Name" type="NameTableFieldDefinition" value="LiveWirePersistent_Rank5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="0753948d-dda1-478f-9385-e733f21ec3d1" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="5d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(5d4,Lightning)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(5d4,Lightning)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(5d4,Lightning,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(5d4,Lightning,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="13" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12209,9 +12305,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="2b2ca42b-9bd0-4519-9547-75044cb9c3db" />
         <field name="Name" type="NameTableFieldDefinition" value="LiveWirePersistent_Rank6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="0753948d-dda1-478f-9385-e733f21ec3d1" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="6d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6d4,Lightning)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(6d4,Lightning)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6d4,Lightning,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(6d4,Lightning,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="15" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12219,8 +12316,8 @@
         <field name="UUID" type="IdTableFieldDefinition" value="9e2c9e3f-cb5a-4b71-9dea-52081099eeaa" />
         <field name="Name" type="NameTableFieldDefinition" value="AcidBurstPersistent_Rank1" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h4e38c815g852cg2c92gd78cga3533aebb54f" version="2" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h6c8dd107g011fg7a8bg9b9ag9f5e6661df1c" version="2" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2a2eceafgec7bg9059g3a2bg396e1a890c49" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1,Acid)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Status_Acid" />
         <field name="FormatColor" type="EnumerationTableFieldDefinition" value="PoisonGreen" enumeration_type_name="FormatStringColor" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_External" enumeration_type_name="HitAnimationType" version="1" />
@@ -12228,7 +12325,7 @@
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnTurn" enumeration_type_name="StatusEvent" version="1" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(1,Acid)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(1,Acid,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1,Acid,Magical)" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="InitiateCombat" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_Helpable_Condition;SG_Condition" enumeration_type_name="StatusGroupFlags" version="1" />
@@ -12243,8 +12340,8 @@
         <field name="UUID" type="IdTableFieldDefinition" value="e5cf37e6-8ebb-4287-9eed-de2b2b77f77a" />
         <field name="Name" type="NameTableFieldDefinition" value="AcidBurstPersistent_Rank2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="9e2c9e3f-cb5a-4b71-9dea-52081099eeaa" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="2" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(2,Acid)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2,Acid)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(2,Acid,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(2,Acid,Magical)" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
       </fields>
@@ -12254,8 +12351,8 @@
         <field name="UUID" type="IdTableFieldDefinition" value="b975d992-e69d-43d7-affa-d8b9b790e8bd" />
         <field name="Name" type="NameTableFieldDefinition" value="AcidBurstPersistent_Rank3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="9e2c9e3f-cb5a-4b71-9dea-52081099eeaa" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="3" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3,Acid)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(3,Acid)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3,Acid,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(3,Acid,Magical)" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="3" />
       </fields>
@@ -12265,8 +12362,8 @@
         <field name="UUID" type="IdTableFieldDefinition" value="fdf0edb9-cf01-49b9-bc01-ba0f73769d47" />
         <field name="Name" type="NameTableFieldDefinition" value="AcidBurstPersistent_Rank4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="9e2c9e3f-cb5a-4b71-9dea-52081099eeaa" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4,Acid)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(4,Acid)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4,Acid,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(4,Acid,Magical)" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="4" />
       </fields>
@@ -12276,8 +12373,8 @@
         <field name="UUID" type="IdTableFieldDefinition" value="b59a342d-3eb9-42a9-a8c6-82e8f87d1671" />
         <field name="Name" type="NameTableFieldDefinition" value="AcidBurstPersistent_Rank5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="9e2c9e3f-cb5a-4b71-9dea-52081099eeaa" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="5" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(5,Acid)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(5,Acid)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(5,Acid,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(5,Acid,Magical)" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="5" />
       </fields>
@@ -12287,8 +12384,8 @@
         <field name="UUID" type="IdTableFieldDefinition" value="3250ebdb-74fd-448a-a2ed-9565e7bb586e" />
         <field name="Name" type="NameTableFieldDefinition" value="AcidBurstPersistent_Rank6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="9e2c9e3f-cb5a-4b71-9dea-52081099eeaa" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="6" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6,Acid)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(6,Acid)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6,Acid,,,,eb09dd06-914f-492f-a234-7f5b3778b097)" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(6,Acid,Magical)" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="6" />
       </fields>
@@ -12299,8 +12396,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="SlashingGustPersistent_Rank1" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="abc5c698-3b9d-4969-bccb-67c95da52604" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7aa6bc03gfe65gaedfgf08eg2848afc978c2" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h44329535g17degaa71gd656g32c50124132e" version="1" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="1d4" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1d4,Slashing)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Status_Bleeding" />
         <field name="FormatColor" type="EnumerationTableFieldDefinition" clear_inherited_value="true" value="" enumeration_type_name="FormatStringColor" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_Internal" enumeration_type_name="HitAnimationType" version="1" />
@@ -12308,12 +12404,12 @@
         <field name="SoundStop" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="OnApplyConditions" type="StringTableFieldDefinition" value="not IsImmuneToStatus('BLEEDING')" />
         <field name="StackId" type="StringTableFieldDefinition" value="BLEEDING" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="5" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="3" />
         <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="(IsStatusEvent(StatusEvent.OnTurn) and RollDieAgainstDC(DiceType.d20,15) ) or HasHPPercentageWithoutTemporaryHPEqualOrMoreThan(100)" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnHeal;OnTurn" enumeration_type_name="StatusEvent" version="1" />
         <field name="TooltipSave" type="StringTableFieldDefinition" value="RollDieAgainstDC(DiceType.d20,15)" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(1d4,Slashing)" />
-        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1d4,Slashing,Magical)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(1d4,,,,,8087251a-d800-4363-b068-b360d4841a3a)" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1d4,,Magical)" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_Condition" enumeration_type_name="StatusGroupFlags" version="1" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="bb3f733d-0e50-4eb6-925a-894da0e7f25f" />
         <field name="SurfaceChange" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
@@ -12324,9 +12420,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="66235fe0-75da-4ec8-9f33-ed9a2c517935" />
         <field name="Name" type="NameTableFieldDefinition" value="SlashingGustPersistent_Rank2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="26160c1c-1c2b-40a5-8e3c-a09546cdc20c" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="2d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(2d4,Slashing)" />
-        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(2d4,Slashing,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2d4,Slashing)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(2d4,,,,,8087251a-d800-4363-b068-b360d4841a3a)" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(2d4,,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="5" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12334,9 +12431,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="f9a618bd-c9bc-42c0-b138-841b7bac5764" />
         <field name="Name" type="NameTableFieldDefinition" value="SlashingGustPersistent_Rank3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="26160c1c-1c2b-40a5-8e3c-a09546cdc20c" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="3d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3d4,Slashing)" />
-        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(3d4,Slashing,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(3d4,Slashing)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(3d4,,,,,8087251a-d800-4363-b068-b360d4841a3a)" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(3d4,,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="8" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12344,9 +12442,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="f532748f-1f9f-4bf5-898a-d8e93f8af0eb" />
         <field name="Name" type="NameTableFieldDefinition" value="SlashingGustPersistent_Rank4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="26160c1c-1c2b-40a5-8e3c-a09546cdc20c" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="4d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4d4,Slashing)" />
-        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(4d4,Slashing,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(4d4,Slashing)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(4d4,,,,,8087251a-d800-4363-b068-b360d4841a3a)" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(4d4,,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="10" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12354,9 +12453,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="3463d650-cca2-45d4-8ce8-181689d49f25" />
         <field name="Name" type="NameTableFieldDefinition" value="SlashingGustPersistent_Rank5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="26160c1c-1c2b-40a5-8e3c-a09546cdc20c" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="5d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(5d4,Slashing)" />
-        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(5d4,Slashing,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(5d4,Slashing)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(5d4,,,,,8087251a-d800-4363-b068-b360d4841a3a)" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(5d4,,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="13" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -12364,9 +12464,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="3c176334-e2cf-4f6c-8b97-f1e001217137" />
         <field name="Name" type="NameTableFieldDefinition" value="SlashingGustPersistent_Rank6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="26160c1c-1c2b-40a5-8e3c-a09546cdc20c" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="6d4" />
-        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6d4,Slashing)" />
-        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(6d4,Slashing,Magical)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(6d4,Slashing)" />
+        <field name="TooltipDamage" type="StringTableFieldDefinition" value="DealDamage(6d4,,,,,8087251a-d800-4363-b068-b360d4841a3a)" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(6d4,,Magical)" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="15" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -13141,9 +13242,11 @@
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb9750553gebe3gdabcg18e0gfab208c7144c" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="5" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ProtectionFromEnergy_Acid" />
-        <field name="StackId" type="StringTableFieldDefinition" value="ResistEnergy_Acid" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
-        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(ACI_RESIST_INPUT,100,5)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(ACI_RESIST_INPUT,100,5)" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="c5ceb937-ffc1-4a59-b30a-612427ad9d99" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -13152,9 +13255,11 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Cold_Rank2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hcf525e94g429bg0775g6287g018a520c5b3b" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ProtectionFromEnergy_Cold" />
-        <field name="StackId" type="StringTableFieldDefinition" value="ResistEnergy_Cold" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="12a2fffb-974b-4748-9fba-8aa91d549188" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(CLD_RESIST_INPUT,100,5)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(CLD_RESIST_INPUT,100,5)" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="738ee96b-a33a-4c31-8f8b-3d8d83baae2d" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -13163,9 +13268,11 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Lightning_Rank2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h71db1a4fg360eg2696g2648g5e51dd25290d" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ProtectionFromEnergy_Lightning" />
-        <field name="StackId" type="StringTableFieldDefinition" value="ResistEnergy_Lightning" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="12a2fffb-974b-4748-9fba-8aa91d549188" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(LGT_RESIST_INPUT,100,5)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(LGT_RESIST_INPUT,100,5)" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="09bc938a-1e91-4fe1-9f84-884d2505183c" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -13174,9 +13281,11 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Fire_Rank2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hcff424b3g26c6ga6feg3f1agf0ac6c1ea491" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ProtectionFromEnergy_Fire" />
-        <field name="StackId" type="StringTableFieldDefinition" value="ResistEnergy_Fire" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="12a2fffb-974b-4748-9fba-8aa91d549188" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(FIR_RESIST_INPUT,100,5)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(FIR_RESIST_INPUT,100,5)" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="45b477a4-44fc-43c5-bfac-002c84cfa35e" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -13185,9 +13294,11 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Thunder_Rank2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hcf162688g5e6eg2389g977fg3f14a6ebce90" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ProtectionFromEnergy_Thunder" />
-        <field name="StackId" type="StringTableFieldDefinition" value="ResistEnergy_Thunder" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="12a2fffb-974b-4748-9fba-8aa91d549188" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(THN_RESIST_INPUT,100,5)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(THN_RESIST_INPUT,100,5)" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="3a1a90b4-a550-4245-ba18-ed06328eb0ee" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -13196,8 +13307,9 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Acid_Rank4" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0d58d478gdb9egaa85g00c8g5ef7d4023a56" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="10" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="12a2fffb-974b-4748-9fba-8aa91d549188" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(ACI_RESIST_INPUT,100,10)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(ACI_RESIST_INPUT,100,10)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -13206,8 +13318,9 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Cold_Rank4" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd743e7cfge6c3gf6c1g5e01ga3ce5f9149d1" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="10" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="30423b31-8b90-4f56-b1c4-31d1779a9a29" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(CLD_RESIST_INPUT,100,10)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(CLD_RESIST_INPUT,100,10)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -13216,8 +13329,9 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Lightning_Rank4" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7d425b18ge1a9g20a6gade5ga43368ccbbc0" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="10" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="8902bbf6-d623-4836-81af-8ced85e918bf" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(LGT_RESIST_INPUT,100,10)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(LGT_RESIST_INPUT,100,10)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -13226,8 +13340,9 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Fire_Rank4" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hfe34a698gf069g9b64g1ed6gcf6e10dcf06e" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="10" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="d3b750b2-6223-44c2-9147-1a86b97bb354" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(FIR_RESIST_INPUT,100,10)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(FIR_RESIST_INPUT,100,10)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -13236,8 +13351,9 @@
         <field name="Name" type="NameTableFieldDefinition" value="ResistEnergyStatus_Thunder_Rank4" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd8900a78g9452gaca7gd536gf87ad25059fa" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="10" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="11c4847d-4e5e-46e6-b51d-249d8e04ec2b" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(THN_RESIST_INPUT,100,10)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(THN_RESIST_INPUT,100,10)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -19331,7 +19447,7 @@
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="InitiateCombat;BringIntoCombat;DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StillAnimationType" type="EnumerationTableFieldDefinition" value="Blinded" enumeration_type_name="StatusAnimationType" version="1" />
         <field name="StillAnimationPriority" type="EnumerationTableFieldDefinition" value="Blinded" enumeration_type_name="StillAnimPriority" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResourceConsumeMultiplier(Movement, 2,0);MovementSpeedLimit(Walk);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResourceConsumeMultiplier(Movement, 2,0);MovementSpeedLimit(Walk);Attribute(Grounded);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
