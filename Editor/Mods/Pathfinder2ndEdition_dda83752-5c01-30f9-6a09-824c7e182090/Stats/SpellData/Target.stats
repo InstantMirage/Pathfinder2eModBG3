@@ -15474,12 +15474,12 @@
         <field name="Level" type="IntegerTableFieldDefinition" value="2" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="48" />
         <field name="SpellRoll" type="StringTableFieldDefinition" value="not SavingThrow(Ability.Dexterity, SourceSpellDC());" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(2d8,Acid,Magical);IF(SaveCrit()):DealDamage((2d8)*2,Acid,Magical);ApplyStatus(AcidGrip_Rank2,100,-1);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
-        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Reflex')):DealDamage((2d8)/2,Acid,Magical);" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead() and ConcentrateSpell(context.Source);" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(2d8,Acid,Magical);IF(SaveCrit()):DealDamage((2d8)*2,Acid,Magical);ApplyStatus(AcidGrip_Rank2,100,-1);ApplyStatus(FORCE_DETECTION,100,0);IF(not SaveCrit()):Force(4, TargetToEntity, Aggressive, true, false);IF(SaveCrit()):Force(8, TargetToEntity, Aggressive, true, false);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
+        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Reflex')):DealDamage((2d8)/2,Acid,Magical);IF(not SaveCritMiss('Reflex')):Force(2, TargetToEntity, Aggressive, true, false);IF(not SaveCritMiss('Reflex')):ApplyStatus(FORCE_DETECTION,100,0);" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="ConcentrateSpell();" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_ChromaticOrb_Acid" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h69867d7fg386fgd4c7gd204ga8a1724912d4" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="headeaf31g1b06ga8f4g7bbdgd763f23e993a" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="headeaf31g1b06ga8f4g7bbdgd763f23e993a" version="3" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(2d8,Acid)" />
         <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="Dexterity" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(AcidGrip_Rank2,100,-1)" />
@@ -15492,56 +15492,36 @@
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:2;SpellSlotsGroup:1:1:2" />
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="554a18f7-952e-494a-b301-7702a85d4bc9,,;,,;2f893fad-98eb-47cf-a524-dd4efd42bc2a,,;ca3147a8-2cf6-45a8-ac9a-1ce0fc11305f,,;22dfbbf4-f417-4c84-b39e-2039315961e6,,;,,;5bfbe9f9-4fc3-4f26-b112-43d404db6a89,,;,,;,," />
         <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Damage" enumeration_type_name="VerbalIntent" version="1" />
-        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;HasHighGroundRangeExtension;IsHarmful;IsLinkedSpellContainer" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_Internal" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;IsHarmful;CannotTargetItems" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_External" enumeration_type_name="HitAnimationType" version="1" />
         <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="d54a3eba-3ed7-4474-9ce9-6967d3b9bd14" />
         <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="6b9003b3-aa7a-4acc-b39c-926484eb9ec8" />
         <field name="TargetEffect" type="GuidObjectTableFieldDefinition" value="81b6ad2d-3c22-4e2d-8f3d-036b50f87ee9" />
         <field name="DamageType" type="EnumerationTableFieldDefinition" value="Acid" enumeration_type_name="Damage Type" version="1" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank2_Push;Target_AcidGrip_Rank2_Pull;Target_AcidGrip_Rank2_NoMove" />
         <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Evocation" enumeration_type_name="SpellSchool" version="1" />
         <field name="BeamEffect" type="GuidObjectTableFieldDefinition" value="696d0885-1c22-4c43-b87e-f50ac93a714b" />
-        <field name="RequirementConditions" type="StringTableFieldDefinition" value="ConcentrateSpell(context.Source);" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="ConcentrateSpell();" />
+        <field name="AreaRadius" type="IntegerTableFieldDefinition" value="100" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2d8,Acid);Distance(10)" />
+        <field name="PreviewCursor" type="EnumerationTableFieldDefinition" value="Cast" enumeration_type_name="CursorMode" version="1" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="2" />
+        <field name="AoEConditions" type="StringTableFieldDefinition" value="Enemy() and not Dead() and not Grounded();" />
+        <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="hce65a9eeg63aeg2557gb66dg49bd05215302" version="1" />
+        <field name="ExtraDescriptionParams" type="StringTableFieldDefinition" value="Distance(2);DealDamage(1d6,Acid);Distance(4);DealDamage(2d6,Acid);Distance(8);" />
+        <field name="TooltipUpcastDescription" type="GuidObjectTableFieldDefinition" value="d8e4eb3b-b6d1-4355-993e-4f9dce28922a" />
+        <field name="TooltipUpcastDescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2d8,Acid);DealDamage(1d6,Acid)" />
+        <field name="MaximumTargets" type="IntegerTableFieldDefinition" value="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="a3d6f39f-a06f-41f5-8964-41a35ba9f2e8" />
-        <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank2_Push" />
+        <field name="UUID" type="IdTableFieldDefinition" value="200a638c-a33c-4f69-9048-96dc06264760" />
+        <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="a9b3b6b7-d931-4af5-8895-beb1695aba54" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank2" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" value=";" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(2d8,Acid,Magical);IF(SaveCrit()):DealDamage((2d8)*2,Acid,Magical);ApplyStatus(AcidGrip_Rank2,100,-1);ApplyStatus(FORCE_DETECTION,100,0);IF(not SaveCrit()):Force(4, OriginToEntity, Neutral, false, true);IF(SaveCrit()):Force(8, OriginToEntity, Neutral, false, true);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
-        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Reflex')):DealDamage((2d8)/2,Acid,Magical);IF(not SaveCritMiss('Reflex')):Force(2, OriginToEntity, Neutral, false, true);IF(not SaveCritMiss('Reflex')):ApplyStatus(FORCE_DETECTION,100,0);" />
-        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf16bf50agb225g0a13g9aedgaec065322d9c" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_ChromaticOrb_Acid" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="2c910c6d-4585-4d21-9eec-cce4b28a6287" />
-        <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank2_Pull" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="a9b3b6b7-d931-4af5-8895-beb1695aba54" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank2" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" value=";" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(2d8,Acid,Magical);IF(SaveCrit()):DealDamage((2d8)*2,Acid,Magical);ApplyStatus(AcidGrip_Rank2,100,-1);ApplyStatus(FORCE_DETECTION,100,0);IF(not SaveCrit()):Force(-4, OriginToEntity, Neutral, false, true);IF(SaveCrit()):Force(-8, OriginToEntity, Neutral, false, true);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
-        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Reflex')):DealDamage((2d8)/2,Acid,Magical);IF(not SaveCritMiss('Reflex')):Force(-2, OriginToEntity, Neutral, false, true);IF(not SaveCritMiss('Reflex')):ApplyStatus(FORCE_DETECTION,100,0);" />
-        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hafa25735g2535g9a11g853dg451192bff582" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_ChromaticOrb_Acid" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="1e14cba1-b820-4adc-9f7f-e6e88d3e2415" />
-        <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank2_NoMove" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="a9b3b6b7-d931-4af5-8895-beb1695aba54" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank2" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" value=";" />
-        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7a277712g41f6g1b73g114bg547859035868" version="1" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:2;SpellSlotsGroup:1:1:3" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank2" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -15549,52 +15529,24 @@
         <field name="UUID" type="IdTableFieldDefinition" value="6f2693ce-a3bc-45d5-a670-b0ca6221f3dd" />
         <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="a9b3b6b7-d931-4af5-8895-beb1695aba54" />
-        <field name="Level" type="IntegerTableFieldDefinition" value="4" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(4d8,Acid,Magical);IF(SaveCrit()):DealDamage((4d8)*2,Acid,Magical);ApplyStatus(AcidGrip_Rank4,100,-1);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
-        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Reflex')):DealDamage((4d8)/2,Acid,Magical);" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(4d8,Acid,Magical);IF(SaveCrit()):DealDamage((4d8)*2,Acid,Magical);ApplyStatus(AcidGrip_Rank4,100,-1);ApplyStatus(FORCE_DETECTION,100,0);IF(not SaveCrit()):Force(4, TargetToEntity, Aggressive, true, false);IF(SaveCrit()):Force(8, TargetToEntity, Aggressive, true, false);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
+        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Reflex')):DealDamage((4d8)/2,Acid,Magical);IF(not SaveCritMiss('Reflex')):Force(2, TargetToEntity, Aggressive, true, false);IF(not SaveCritMiss('Reflex')):ApplyStatus(FORCE_DETECTION,100,0);" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(4d8,Acid)" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(AcidGrip_Rank4,100,-1)" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:2;SpellSlotsGroup:1:1:4" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank2" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank4_Push;Target_AcidGrip_Rank4_Pull;Target_AcidGrip_Rank4_NoMove" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(4d8,Acid);Distance(10)" />
+        <field name="ExtraDescriptionParams" type="StringTableFieldDefinition" value="Distance(2);DealDamage(2d6,Acid);Distance(4);DealDamage(4d6,Acid);Distance(8);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="26dfc156-caa6-4318-9c70-925902431f08" />
-        <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank4_Push" />
+        <field name="UUID" type="IdTableFieldDefinition" value="49b20215-45a3-4ea3-b603-a76eefcbf32e" />
+        <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="6f2693ce-a3bc-45d5-a670-b0ca6221f3dd" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank4" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" value=";" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(4d8,Acid,Magical);IF(SaveCrit()):DealDamage((4d8)*2,Acid,Magical);ApplyStatus(AcidGrip_Rank4,100,-1);ApplyStatus(FORCE_DETECTION,100,0);IF(not SaveCrit()):Force(4, OriginToEntity, Neutral, false, true);IF(SaveCrit()):Force(8, OriginToEntity, Neutral, false, true);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
-        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Reflex')):DealDamage((4d8)/2,Acid,Magical);IF(not SaveCritMiss('Reflex')):Force(2, OriginToEntity, Neutral, false, true);IF(not SaveCritMiss('Reflex')):ApplyStatus(FORCE_DETECTION,100,0);" />
-        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h12c34968g0d73ga508g6a0fg5598459755fd" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="298c9e94-f164-4bc7-9fbd-70de25df3456" />
-        <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank4_Pull" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="6f2693ce-a3bc-45d5-a670-b0ca6221f3dd" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank4" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" value=";" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(4d8,Acid,Magical);IF(SaveCrit()):DealDamage((4d8)*2,Acid,Magical);ApplyStatus(AcidGrip_Rank4,100,-1);ApplyStatus(FORCE_DETECTION,100,0);IF(not SaveCrit()):Force(-4, OriginToEntity, Neutral, false, true);IF(SaveCrit()):Force(-8, OriginToEntity, Neutral, false, true);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
-        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Reflex')):DealDamage((4d8)/2,Acid,Magical);IF(not SaveCritMiss('Reflex')):Force(-2, OriginToEntity, Neutral, false, true);IF(not SaveCritMiss('Reflex')):ApplyStatus(FORCE_DETECTION,100,0);" />
-        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h14ae12ebg8cf7gfdbag9438ga88d0ebc41c0" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="8cb274bf-67dc-4f58-aa83-f5da924f63ce" />
-        <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank4_NoMove" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="6f2693ce-a3bc-45d5-a670-b0ca6221f3dd" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank4" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" value=";" />
-        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h478a2949g05cfg51c1g36fag411fcf6a3f76" version="1" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:2;SpellSlotsGroup:1:1:5" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -15602,52 +15554,15 @@
         <field name="UUID" type="IdTableFieldDefinition" value="790cbaf4-b5b7-4d1d-b59d-525d11c836b7" />
         <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="a9b3b6b7-d931-4af5-8895-beb1695aba54" />
-        <field name="Level" type="IntegerTableFieldDefinition" value="6" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(6d8,Acid,Magical);IF(SaveCrit()):DealDamage((6d8)*2,Acid,Magical);ApplyStatus(AcidGrip_Rank6,100,-1);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
-        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Reflex')):DealDamage((6d8)/2,Acid,Magical);" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(6d8,Acid,Magical);IF(SaveCrit()):DealDamage((6d8)*2,Acid,Magical);ApplyStatus(AcidGrip_Rank6,100,-1);ApplyStatus(FORCE_DETECTION,100,0);IF(not SaveCrit()):Force(4, TargetToEntity, Aggressive, true, false);IF(SaveCrit()):Force(8, TargetToEntity, Aggressive, true, false);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
+        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Reflex')):DealDamage((6d8)/2,Acid,Magical);IF(not SaveCritMiss('Reflex')):Force(2, TargetToEntity, Aggressive, true, false);IF(not SaveCritMiss('Reflex')):ApplyStatus(FORCE_DETECTION,100,0);" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(6d8,Acid)" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(AcidGrip_Rank6,100,-1)" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:2;SpellSlotsGroup:1:1:6" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank2" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank6_Push;Target_AcidGrip_Rank6_Pull;Target_AcidGrip_Rank6_NoMove" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="f6ef541c-4568-4415-9c18-e7e4a57771ec" />
-        <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank6_Push" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="790cbaf4-b5b7-4d1d-b59d-525d11c836b7" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank6" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" value=";" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(6d8,Acid,Magical);IF(SaveCrit()):DealDamage((6d8)*2,Acid,Magical);ApplyStatus(AcidGrip_Rank6,100,-1);ApplyStatus(FORCE_DETECTION,100,0);IF(not SaveCrit()):Force(4, OriginToEntity, Neutral, false, true);IF(SaveCrit()):Force(8, OriginToEntity, Neutral, false, true);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
-        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Reflex')):DealDamage((6d8)/2,Acid,Magical);IF(not SaveCritMiss('Reflex')):Force(2, OriginToEntity, Neutral, false, true);IF(not SaveCritMiss('Reflex')):ApplyStatus(FORCE_DETECTION,100,0);" />
-        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h4dec05c8g1abagf2f9g2e7fg4c90fbe48548" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="3dbf3170-341f-4061-84c8-e3c5b0e25bb4" />
-        <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank6_Pull" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="790cbaf4-b5b7-4d1d-b59d-525d11c836b7" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank6" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" value=";" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(6d8,Acid,Magical);IF(SaveCrit()):DealDamage((6d8)*2,Acid,Magical);ApplyStatus(AcidGrip_Rank6,100,-1);ApplyStatus(FORCE_DETECTION,100,0);IF(not SaveCrit()):Force(-4, OriginToEntity, Neutral, false, true);IF(SaveCrit()):Force(-8, OriginToEntity, Neutral, false, true);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
-        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Reflex')):DealDamage((6d8)/2,Acid,Magical);IF(not SaveCritMiss('Reflex')):Force(-2, OriginToEntity, Neutral, false, true);IF(not SaveCritMiss('Reflex')):ApplyStatus(FORCE_DETECTION,100,0);" />
-        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hc41188b9g905cgf1eegc819g334783060c16" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="ad53ca03-8fa3-4c14-9f2e-59b913491da3" />
-        <field name="Name" type="NameTableFieldDefinition" value="AcidGrip_Rank6_NoMove" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="790cbaf4-b5b7-4d1d-b59d-525d11c836b7" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_AcidGrip_Rank6" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" value=";" />
-        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf59fe7eagebddgf83dg01c7g45676cbce95c" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(6d8,Acid);Distance(10)" />
+        <field name="ExtraDescriptionParams" type="StringTableFieldDefinition" value="Distance(2);DealDamage(3d6,Acid);Distance(4);DealDamage(6d6,Acid);Distance(8);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
