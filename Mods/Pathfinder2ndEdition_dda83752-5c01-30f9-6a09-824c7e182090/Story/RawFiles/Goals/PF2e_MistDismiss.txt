@@ -1,0 +1,28 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+
+KBSECTION
+IF
+UsingSpellAtPosition((GUIDSTRING)_Caster, (REAL)_X, (REAL)_Y, (REAL)_Z, "Target_Mist_Dismiss", _, _, _)
+AND
+CreateAt((GUIDSTRING)Helper_Spell_SurfaceDismissHelper_ced3d778-dcd8-48ca-b956-d3b0dff4f7e6, _X, _Y, _Z, 1, 0, "SurfaceDespawnHelper", (GUIDSTRING)_Helper)
+THEN
+DebugText(_Caster, "Cast");
+
+IF
+EntityEvent((GUIDSTRING)_Helper, "SurfaceDespawnHelper")
+THEN
+DebugText(_Helper, "Spawned");
+
+IF
+EntityEvent((GUIDSTRING)_Helper, "SurfaceDespawnHelper")
+AND
+GetSurfaceSize(_Helper, "Cloud", (INTEGER)_Size)
+AND
+IntegerToString(_Size, _Test)
+THEN
+DebugText(_Helper, _Test);
+EXITSECTION
+
+ENDEXITSECTION
