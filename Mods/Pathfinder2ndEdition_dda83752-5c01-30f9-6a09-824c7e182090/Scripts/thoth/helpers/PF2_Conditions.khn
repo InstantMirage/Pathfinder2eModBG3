@@ -1941,7 +1941,7 @@ end
 function OlfactorySpell(target)
 	target = target or context.Target
 	-- Flaming sphere, guardian of faith lack mouth
-	local result = HasNoTags({'CONSTRUCT','STONE_CREATURE','SKELETON','SUMMONWITHOUTMOUTH'}, target).Result
+	local result = HasNoTags({'CONSTRUCT','STONE_CREATURE','SKELETON','SUMMONWITHOUTMOUTH','CANT_SMELL'}, target).Result
 	return ConditionResult( result, {ConditionError("CantSmellSpell")})
 end
 
@@ -1949,6 +1949,12 @@ function FearSpell(target)
 	target = target or context.Target
 	local result = not (HasAnyTags({'ZOMBIE','CREATURE_SPORE_SERVANT','SKELETON','CONSTRUCT','OOZE'}, target) | IsImmuneToStatus('FEARED')).Result
 	return ConditionResult(result, {ConditionError("CantFear")})
+end
+
+-- Sometimes, a spell has AoE conditions but is really a single-target spell.
+-- This flag ensures that such spells are still affected by concealment.
+function NotAoESpell()
+	return ConditionResult(true)
 end
 
 function SkillCheckModifier(skill, ability, entity)
