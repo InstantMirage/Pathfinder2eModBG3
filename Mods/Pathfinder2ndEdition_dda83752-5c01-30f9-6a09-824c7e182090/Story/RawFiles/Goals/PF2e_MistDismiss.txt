@@ -4,25 +4,53 @@ INITSECTION
 
 KBSECTION
 IF
-UsingSpellAtPosition((GUIDSTRING)_Caster, (REAL)_X, (REAL)_Y, (REAL)_Z, "Target_Mist_Dismiss", _, _, _)
-AND
-CreateAt((GUIDSTRING)Helper_Spell_SurfaceDismissHelper_ced3d778-dcd8-48ca-b956-d3b0dff4f7e6, _X, _Y, _Z, 1, 0, "SurfaceDespawnHelper", (GUIDSTRING)_Helper)
+StatusApplied((GUIDSTRING)_Helper, "MistAura", (GUIDSTRING)_Caster, _)
 THEN
-DebugText(_Caster, "Cast");
+DB_MistDismissHelper(_Caster, _Helper);
 
 IF
-EntityEvent((GUIDSTRING)_Helper, "SurfaceDespawnHelper")
+StatusRemoved((GUIDSTRING)_Helper, "MistAura", _, _)
+AND
+DB_MistDismissHelper((GUIDSTRING)_Caster, _Helper)
 THEN
-DebugText(_Helper, "Spawned");
+NOT DB_MistDismissHelper(_Caster, _Helper);
+RemoveSurfaceLayer(_Helper, "Cloud", 8.0);
+PROC_MistDeleteHelper(_Helper);
+PROC_MistRemoveDismissStatus(_Caster);
+
+PROC
+PROC_MistDeleteHelper((GUIDSTRING)_Helper)
+THEN
+RequestDeleteTemporary((CHARACTER)_Helper);
+
+PROC
+PROC_MistRemoveDismissStatus((GUIDSTRING)_Caster)
+AND
+NOT DB_MistDismissHelper(_Caster, _)
+THEN
+RemoveStatus((GUIDSTRING)_Caster, "MIST_DISMISS");
 
 IF
-EntityEvent((GUIDSTRING)_Helper, "SurfaceDespawnHelper")
-AND
-GetSurfaceSize(_Helper, "Cloud", (INTEGER)_Size)
-AND
-IntegerToString(_Size, _Test)
+UsingSpellAtPosition((GUIDSTRING)_Caster, (REAL)_X, (REAL)_Y, (REAL)_Z, "Target_Mist_Dismiss", _, _, (INTEGER)_StoryID)
 THEN
-DebugText(_Helper, _Test);
+DB_MistDismissCast(_Caster, _X, _Y, _Z, _StoryID);
+
+IF
+CastedSpell((GUIDSTRING)_Caster, "Target_Mist_Dismiss", _, _, (INTEGER)_StoryID)
+AND
+DB_MistDismissCast(_Caster, (REAL)_X, (REAL)_Y, (REAL)_Z, _StoryID)
+AND
+DB_MistDismissHelper(_Caster, (GUIDSTRING)_Helper)
+AND
+GetPosition(_Helper, (REAL)_TX, (REAL)_TY, (REAL)_TZ)
+AND
+QRY_GetReal3SqrDistance(_X, _Y, _Z, _TX, _TY, _TZ)
+AND
+DB_QRYRTN_GetReal3SqrDistance((REAL)_Dist)
+AND
+_Dist < 8.0
+THEN
+RemoveStatus((GUIDSTRING)_Helper, "MistAura");
 EXITSECTION
 
 ENDEXITSECTION
