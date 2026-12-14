@@ -2191,6 +2191,10 @@ function HasMovableSpellInRange(status, range)
 	return ConditionResult(result, {ConditionError("MovableSpellRange")}, {ConditionError("NoMovableSpellRange")})
 end
 
+function HasDismissableSurfaceHelperInRange(status, range)
+	return ConditionResult(HasMovableSpellInRange(status, range).Result, {ConditionError("DismissableSpellRange")}, {ConditionError("NoDismissableSpellRange")})
+end
+
 function MovableSpellDC(status)
 	local allies = GetAlliesWithinRange(50,context.Source,context.Source)
 	if allies ~= nil then

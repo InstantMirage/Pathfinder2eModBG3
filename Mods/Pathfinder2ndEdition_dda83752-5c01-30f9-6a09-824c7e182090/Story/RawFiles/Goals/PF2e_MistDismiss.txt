@@ -51,6 +51,57 @@ AND
 _Dist < 8.0
 THEN
 RemoveStatus((GUIDSTRING)_Helper, "MistAura");
+
+// Lazily repeat all this code for stinking cloud.
+
+IF
+StatusApplied((GUIDSTRING)_Helper, "STINKING_CLOUD_AURA", (GUIDSTRING)_Caster, _)
+THEN
+DB_StinkingCloudDismissHelper(_Caster, _Helper);
+
+IF
+StatusRemoved((GUIDSTRING)_Helper, "STINKING_CLOUD_AURA", _, _)
+AND
+DB_StinkingCloudDismissHelper((GUIDSTRING)_Caster, _Helper)
+THEN
+NOT DB_StinkingCloudDismissHelper(_Caster, _Helper);
+RemoveSurfaceLayer(_Helper, "Cloud", 8.0);
+PROC_StinkingCloudDeleteHelper(_Helper);
+PROC_StinkingCloudRemoveDismissStatus(_Caster);
+
+PROC
+PROC_StinkingCloudDeleteHelper((GUIDSTRING)_Helper)
+THEN
+RequestDeleteTemporary((CHARACTER)_Helper);
+
+PROC
+PROC_StinkingCloudRemoveDismissStatus((GUIDSTRING)_Caster)
+AND
+NOT DB_StinkingCloudDismissHelper(_Caster, _)
+THEN
+RemoveStatus((GUIDSTRING)_Caster, "STINKING_CLOUD_DISMISS");
+
+IF
+UsingSpellAtPosition((GUIDSTRING)_Caster, (REAL)_X, (REAL)_Y, (REAL)_Z, "Target_StinkingCloud_Dismiss", _, _, (INTEGER)_StoryID)
+THEN
+DB_StinkingCloudDismissCast(_Caster, _X, _Y, _Z, _StoryID);
+
+IF
+CastedSpell((GUIDSTRING)_Caster, "Target_StinkingCloud_Dismiss", _, _, (INTEGER)_StoryID)
+AND
+DB_StinkingCloudDismissCast(_Caster, (REAL)_X, (REAL)_Y, (REAL)_Z, _StoryID)
+AND
+DB_StinkingCloudDismissHelper(_Caster, (GUIDSTRING)_Helper)
+AND
+GetPosition(_Helper, (REAL)_TX, (REAL)_TY, (REAL)_TZ)
+AND
+QRY_GetReal3SqrDistance(_X, _Y, _Z, _TX, _TY, _TZ)
+AND
+DB_QRYRTN_GetReal3SqrDistance((REAL)_Dist)
+AND
+_Dist < 8.0
+THEN
+RemoveStatus((GUIDSTRING)_Helper, "STINKING_CLOUD_AURA");
 EXITSECTION
 
 ENDEXITSECTION
