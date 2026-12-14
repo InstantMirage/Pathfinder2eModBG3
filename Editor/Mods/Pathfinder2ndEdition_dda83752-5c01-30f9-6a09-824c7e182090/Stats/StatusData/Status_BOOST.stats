@@ -18059,9 +18059,6 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h150218a1g9cc2gdff9gf2e1g685024d1ef68" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd1d32a20gc492g3776gc19ag1ef982ffe1d4" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Illusion_Invisibility" />
-        <field name="StackId" type="StringTableFieldDefinition" value="INVISIBILITY_APPLY" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
-        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="Boosts" type="StringTableFieldDefinition" value="Tag(INVISIBLE_APPLY);UnlockInterrupt(HiddenReaction);" />
         <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="(HasSpellFlag(SpellFlags.Harmful) or HasStringInSpellRoll('Attack')) and not HasSpellFlag(SpellFlags.Invisible)" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnSpellCast" enumeration_type_name="StatusEvent" version="1" />
@@ -18076,9 +18073,63 @@
         <field name="Using" type="BaseClassTableFieldDefinition" value="1ab21869-f79d-4b6e-adf7-63f7ae4d5cdd" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9c1efbd7g4795gaf00gb0d3ge6f5654b9b37" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7a7bb554gba5agb938ga50fg0d47a326a0ed" version="1" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="5" />
         <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" clear_inherited_value="true" value="" enumeration_type_name="StatusEvent" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="480cfef0-f81d-4f0d-8acf-16bf1af6242c" />
+        <field name="Name" type="NameTableFieldDefinition" value="INVISIBILITY_SHARED" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="1ab21869-f79d-4b6e-adf7-63f7ae4d5cdd" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0302ea78g1bb9gbb03g7817g9f3e32c8142c" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3c669c2fg92f6g82deg6a9ag0a012b6a2f8f" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(12)" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" clear_inherited_value="true" value="" enumeration_type_name="StatusEvent" version="1" />
+        <field name="Passives" type="StringTableFieldDefinition" value="SharedInvisibility;" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="1d0d99cd-3f51-4645-b8c7-2e29b8dbca5d" />
+        <field name="Name" type="NameTableFieldDefinition" value="INVISIBILITY_SHARED_AURA" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="480cfef0-f81d-4f0d-8acf-16bf1af6242c" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h68b425fbg67fege65bgeae9g2b2e532f40c9" version="1" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
+        <field name="AuraRadius" type="IntegerTableFieldDefinition" value="12" />
+        <field name="AuraStatuses" type="StringTableFieldDefinition" value="ApplyStatus(INVISIBILITY_SHARED_CHECK,100,0)" />
+        <field name="AuraFlags" type="EnumerationListTableFieldDefinition" value="IgnoreItems" enumeration_type_name="AuraFlags" version="1" />
+        <field name="StackId" type="StringTableFieldDefinition" value="INVISIBILITY_SHARED_AURA" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d38426cf-85b9-4956-a0d8-d54eeea83316" />
+        <field name="Name" type="NameTableFieldDefinition" value="INVISIBILITY_SHARED_AURA_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="1d0d99cd-3f51-4645-b8c7-2e29b8dbca5d" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" clear_inherited_value="true" value="" enumeration_type_name="StatusEvent" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5eb9f73b-4014-498d-9635-55f208bf33d7" />
+        <field name="Name" type="NameTableFieldDefinition" value="INVISIBILITY_SHARED_CHECK" />
+        <field name="StackId" type="StringTableFieldDefinition" value="INVISIBILITY_SHARED_CHECK" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
+        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(INVISIBILITY_SHARED)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="8022ab02-1e97-4f73-9331-decf023e07af" />
+        <field name="Name" type="NameTableFieldDefinition" value="INVISIBILITY_SHARED_ATTACKED" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">

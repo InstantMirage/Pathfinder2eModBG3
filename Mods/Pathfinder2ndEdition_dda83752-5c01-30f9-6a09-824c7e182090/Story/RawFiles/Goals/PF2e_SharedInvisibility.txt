@@ -1,0 +1,64 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+
+KBSECTION
+IF
+StatusApplied((GUIDSTRING)_Character, "INVISIBILITY_SHARED", _, (INTEGER)_StoryID)
+THEN
+DB_SharedInvisibility(_Character, _StoryID);
+
+IF
+StatusApplied((GUIDSTRING)_Character, "INVISIBILITY_SHARED_AURA", _, (INTEGER)_StoryID)
+THEN
+DB_SharedInvisibility(_Character, _StoryID);
+
+IF
+StatusApplied((GUIDSTRING)_Character, "INVISIBILITY_SHARED_AURA_5", _, (INTEGER)_StoryID)
+THEN
+DB_SharedInvisibility(_Character, _StoryID);
+
+IF
+StatusRemoved((GUIDSTRING)_Character, "INVISIBILITY_SHARED", _, _)
+AND
+DB_SharedInvisibility(_Character, (INTEGER)_StoryID)
+THEN
+DB_SharedInvisibility(_Character, _StoryID);
+
+IF
+StatusRemoved((GUIDSTRING)_Character, "INVISIBILITY_SHARED_AURA", _, _)
+AND
+DB_SharedInvisibility(_Character, (INTEGER)_StoryID)
+THEN
+DB_SharedInvisibility(_Character, _StoryID);
+
+IF
+StatusRemoved((GUIDSTRING)_Character, "INVISIBILITY_SHARED_AURA_5", _, _)
+AND
+DB_SharedInvisibility(_Character, (INTEGER)_StoryID)
+THEN
+DB_SharedInvisibility(_Character, _StoryID);
+
+// Find every character with a shared invis status
+// from the same cast and remove it.
+IF
+StatusApplied((GUIDSTRING)_Character, "INVISIBILITY_SHARED_ATTACKED", _, _)
+AND
+DB_SharedInvisibility(_Character, (INTEGER)_StoryID)
+AND
+DB_SharedInvisibility((GUIDSTRING)_SharedCharacter, _StoryID)
+THEN
+RemoveStatus(_SharedCharacter, "INVISIBILITY_SHARED");
+RemoveStatus(_SharedCharacter, "INVISIBILITY_SHARED_AURA");
+RemoveStatus(_SharedCharacter, "INVISIBILITY_SHARED_AURA_5");
+
+// Backup if the DB has gone missing.
+IF
+StatusApplied((GUIDSTRING)_Character, "INVISIBILITY_SHARED_ATTACKED", _, _)
+THEN
+RemoveStatus(_Character, "INVISIBILITY_SHARED");
+RemoveStatus(_Character, "INVISIBILITY_SHARED_AURA");
+RemoveStatus(_Character, "INVISIBILITY_SHARED_AURA_5");
+EXITSECTION
+
+ENDEXITSECTION
