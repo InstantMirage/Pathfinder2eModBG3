@@ -1692,3 +1692,18 @@ data "Success" "IF(FortificationSetRoll(2)):SetRoll(2);IF(FortificationSetRoll(3
 data "Failure" "ApplyStatus(OBSERVER_OBSERVER,GREATER_FORTIFICATION_FAIL,100,0);"
 data "InterruptDefaultValue" "Enabled"
 
+new entry "VitalLuminanceInterrupt"
+type "InterruptData"
+data "DisplayName" "h5f9b3d21ge8c4g5207gab3fg7d6e9c104b28;1"
+data "Description" "h71bd5f43g0ae6g7429gcd51g9f80be326d4a;1"
+data "DescriptionParams" "LevelMapValue(H1Plus1)"
+data "Icon" "PassiveAction_WardingFlare"
+data "InterruptContext" "OnPreDamage"
+data "InterruptContextScope" "Self"
+data "Container" "YesNoDecision"
+data "Conditions" "Self(context.Target,context.Observer) and Tagged('UNDEAD',context.Source) and HasStatus('VITAL_LUMINANCE_LIT',context.Source) and not HasStatus('VITAL_LUMINANCE_PULSE',context.Source) and not (IsCriticalMiss() or IsMiss()) and not AnyEntityIsItem();"
+data "Properties" "DealDamage(OBSERVER_SOURCE,VITAL_LUMINANCE_RESERVOIR.Duration/2,Radiant,Magical);ApplyStatus(OBSERVER_SOURCE,VITAL_LUMINANCE_PULSE,100,1)"
+data "Cost" "ReactionActionPoint:0;"
+data "InterruptDefaultValue" "Enabled"
+data "EnableContext" "OnStatusApplied;OnStatusRemoved"
+
