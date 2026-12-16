@@ -3,21 +3,18 @@ SubGoalCombiner SGC_AND
 INITSECTION
 
 KBSECTION
-// Invisibility is decided by the SG_Invisible markers (INVISIBILITY_APPLY and
-// every status built on it). Several can be active at once, so react to any of
-// them coming or going and check the group, not the shared INVISIBLE_APPLY tag:
-// losing one marker must not drop the invisibility another one still grants.
+// Invisibility is marked using a shared INVISIBILITY_APPLY
+// tag. Using tags means that if a single status is removed,
+// but there is another source of it from a different status,
+// the tag persists.
+
 IF
-StatusApplied((GUIDSTRING)_Character, (STRING)_Status, _, _)
-AND
-IsStatusFromGroup(_Status, "SG_Invisible", 1)
+TagSet((GUIDSTRING)_Character, (TAG)INVISIBLE_APPLY_f98057b6-4b90-4808-b38f-668201413795)
 THEN
 PROC_RecalculateInvisibilityStatus(_Character);
 
 IF
-StatusRemoved((GUIDSTRING)_Character, (STRING)_Status, _, _)
-AND
-IsStatusFromGroup(_Status, "SG_Invisible", 1)
+TagCleared((GUIDSTRING)_Character, (TAG)INVISIBLE_APPLY_f98057b6-4b90-4808-b38f-668201413795)
 THEN
 PROC_RecalculateInvisibilityStatus(_Character);
 
@@ -47,14 +44,14 @@ PROC_RecalculateInvisibilityStatus(_Character);
 IF
 EnteredCombat((GUIDSTRING)_Character, _)
 AND
-HasActiveStatusWithGroup(_Character, "SG_Invisible", 1)
+IsTagged(_Character, (TAG)INVISIBLE_APPLY_f98057b6-4b90-4808-b38f-668201413795, 1)
 THEN
 PROC_PF2_SetInvisibilityState(_Character, 1);
 
 IF
 LeftCombat((GUIDSTRING)_Character, _)
 AND
-HasActiveStatusWithGroup(_Character, "SG_Invisible", 1)
+IsTagged(_Character, (TAG)INVISIBLE_APPLY_f98057b6-4b90-4808-b38f-668201413795, 1)
 THEN
 PROC_PF2_SetInvisibilityState(_Character, 0);
 
@@ -77,7 +74,7 @@ PROC_PF2_SetInvisibilityState(_Character, 0);
 PROC
 PROC_PF2_SetInvisibilityState((GUIDSTRING)_Character, (INTEGER)_InCombat)
 AND
-HasActiveStatusWithGroup(_Character, "SG_Invisible", 0)
+IsTagged(_Character, (TAG)INVISIBLE_APPLY_f98057b6-4b90-4808-b38f-668201413795, 0)
 THEN
 RemoveStatus(_Character, "INVISIBLE");
 RemoveStatus(_Character, "INVISIBLE_FAERIE_FIRE");
@@ -87,7 +84,7 @@ RemoveStatus(_Character, "INVISIBLE_COMBAT");
 PROC
 PROC_PF2_SetInvisibilityState((GUIDSTRING)_Character, (INTEGER)_InCombat)
 AND
-HasActiveStatusWithGroup(_Character, "SG_Invisible", 1)
+IsTagged(_Character, (TAG)INVISIBLE_APPLY_f98057b6-4b90-4808-b38f-668201413795, 1)
 AND
 HasActiveStatus(_Character, "FAERIE_FIRE", 1)
 THEN
@@ -102,7 +99,7 @@ PROC_PF2_SetInvisibilityState((GUIDSTRING)_Character, (INTEGER)_InCombat)
 AND
 _InCombat == 1
 AND
-HasActiveStatusWithGroup(_Character, "SG_Invisible", 1)
+IsTagged(_Character, (TAG)INVISIBLE_APPLY_f98057b6-4b90-4808-b38f-668201413795, 1)
 AND
 HasActiveStatus(_Character, "FAERIE_FIRE", 0)
 THEN
@@ -116,7 +113,7 @@ PROC_PF2_SetInvisibilityState((GUIDSTRING)_Character, (INTEGER)_InCombat)
 AND
 _InCombat == 0
 AND
-HasActiveStatusWithGroup(_Character, "SG_Invisible", 1)
+IsTagged(_Character, (TAG)INVISIBLE_APPLY_f98057b6-4b90-4808-b38f-668201413795, 1)
 AND
 HasActiveStatus(_Character, "FAERIE_FIRE", 0)
 AND
@@ -132,7 +129,7 @@ PROC_PF2_SetInvisibilityState((GUIDSTRING)_Character, (INTEGER)_InCombat)
 AND
 _InCombat == 0
 AND
-HasActiveStatusWithGroup(_Character, "SG_Invisible", 1)
+IsTagged(_Character, (TAG)INVISIBLE_APPLY_f98057b6-4b90-4808-b38f-668201413795, 1)
 AND
 HasActiveStatus(_Character, "FAERIE_FIRE", 0)
 AND
