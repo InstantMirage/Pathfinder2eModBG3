@@ -4196,15 +4196,15 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="5074431a-102f-4603-a414-2547d282459f" />
         <field name="Name" type="NameTableFieldDefinition" value="Blindness" />
-        <field name="Level" type="IntegerTableFieldDefinition" value="2" />
-        <field name="TargetRadius" type="StringTableFieldDefinition" value="24" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="3" />
+        <field name="TargetRadius" type="StringTableFieldDefinition" value="12" />
         <field name="SpellRoll" type="StringTableFieldDefinition" value="not SavingThrow(Ability.Constitution, IncapSpellSlotDC());" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):ApplyStatus(BLINDNESS,100,10);IF(SaveCrit()):ApplyStatus(BLINDNESS,100,-1);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):ApplyStatus(BLINDED,100,10);IF(SaveCrit()):ApplyStatus(BLINDED,100,-1);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Necromancy_Blindness" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hc6c09cb3ge27ag177dg059cg79428a6711e5" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hff6bbb88g8285g3a57gd605g366984b9ab48" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hff6bbb88g8285g3a57gd605g366984b9ab48" version="2" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
-        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:2;SpellSlotsGroup:1:1:2" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:2;SpellSlotsGroup:1:1:3" />
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="9313094a-bae2-454f-9701-f920d0e8e98d,,;,,;3e441d3f-11f9-432d-877c-c0ba4d92c74a,,;8b7ae969-2a04-4720-9685-3bde54c18ffe,,;808fdfab-2e6c-472e-b3c4-19ce4a719d9d,,;,,;ea745d30-eb87-447f-b190-c81298e27d9c,,;,,;,," />
         <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Debuff" enumeration_type_name="VerbalIntent" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasHighGroundRangeExtension;IsHarmful;HasSomaticComponent" enumeration_type_name="SpellFlagList" version="1" />
@@ -4213,20 +4213,22 @@
         <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Debuff_Blindness_L1to3" />
         <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Debuff_Blindness_L1to3" />
         <field name="VocalComponentSound" type="StringTableFieldDefinition" value="Vocal_Component_Blind" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="(Character() or Tagged('CANBEBLINDED')) and not Ally() and not IsImmuneToStatus('SG_Blinded') and not (not Player(context.Source) and IsCrowdControlled(context.Target)) and ConcentrateSpell();" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="(Character() or Tagged('CANBEBLINDED')) and not IsImmuneToStatus('SG_Blinded') and ConcentrateSpell() and not HasStatus('BLINDNESS_IMMUNE');" />
         <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="Constitution" />
-        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(BLINDNESS,100,10)" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(BLINDED,100,10)" />
         <field name="CycleConditions" type="StringTableFieldDefinition" value="(Enemy() or Tagged('CANBEBLINDED')) and not Dead()" />
         <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="556fd141-698d-4c08-9322-ad155821260a" />
         <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="0340b957-f9eb-45bc-9c6f-d4def37f5249" />
         <field name="TargetEffect" type="GuidObjectTableFieldDefinition" value="7bc94f99-636c-40e9-a438-79394823a3be" />
-        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="None" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
         <field name="PrepareSound" type="StringTableFieldDefinition" value="Spell_Prepare_Debuff_Gen_L1to3_01" />
         <field name="PrepareLoopSound" type="StringTableFieldDefinition" value="Spell_Prepare_Debuff_Gen_L1to3_01_Loop" />
-        <field name="TooltipUpcastDescription" type="GuidObjectTableFieldDefinition" value="04cc3403-f67a-4747-b49e-a1802cc7a6ad" />
-        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Fort')):ApplyStatus(BLINDNESS,100,1);" />
-        <field name="TooltipPermanentWarnings" type="StringTableFieldDefinition" value="dd75a6dd-73f8-4ceb-be2a-76016f63d953" />
+        <field name="TooltipUpcastDescription" type="GuidObjectTableFieldDefinition" value="6ff1780a-855a-414c-a8bf-811251537206" />
+        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Fort')):ApplyStatus(BLINDED,100,1);" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="ConcentrateSpell();" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(BLINDNESS_IMMUNE,100,10);" />
+        <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="h4c97ac17gc0edg2113gb263ga1f8f7734bd5" version="1" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -17122,13 +17124,34 @@
         <field name="UUID" type="IdTableFieldDefinition" value="39c135ba-85e7-4bac-ab96-82b7d5c605b6" />
         <field name="Name" type="NameTableFieldDefinition" value="Blindness_Rank3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="5074431a-102f-4603-a414-2547d282459f" />
-        <field name="Level" type="IntegerTableFieldDefinition" value="3" />
-        <field name="TargetRadius" type="StringTableFieldDefinition" value="12" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="ApplyStatus(BLINDNESS,100,10);IF(SaveCrit()):ApplyStatus(BLINDNESS,100,-1);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
-        <field name="SpellFail" type="StringTableFieldDefinition" value="ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL, 100, 0);IF(not SaveCritMiss('Fort')):ApplyStatus(OFF_BALANCED,100,1);" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7507d3abgca38g1ca5gdc13gd1b47fbaf18b" version="1" />
-        <field name="TooltipUpcastDescription" type="GuidObjectTableFieldDefinition" value="6ff1780a-855a-414c-a8bf-811251537206" />
-        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:2;SpellSlotsGroup:1:1:3" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="78980a64-1a5e-45bd-b242-810839f5cb4c" />
+        <field name="Name" type="NameTableFieldDefinition" value="Blindness_Rank4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="39c135ba-85e7-4bac-ab96-82b7d5c605b6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:2;SpellSlotsGroup:1:1:4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Blindness_Rank3" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="16a84b17-aadd-4247-b824-831048d5813f" />
+        <field name="Name" type="NameTableFieldDefinition" value="Blindness_Rank5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="78980a64-1a5e-45bd-b242-810839f5cb4c" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:2;SpellSlotsGroup:1:1:5" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="90d589fb-b70d-44f6-ae2e-79b90088e4f9" />
+        <field name="Name" type="NameTableFieldDefinition" value="Blindness_Rank6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="78980a64-1a5e-45bd-b242-810839f5cb4c" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:2;SpellSlotsGroup:1:1:6" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -26049,7 +26072,6 @@
         <field name="UUID" type="IdTableFieldDefinition" value="ce46828c-da84-448a-8455-2bd18d7c150d" />
         <field name="Name" type="NameTableFieldDefinition" value="Blindness_5_AI" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="5091e369-737a-4568-977a-5fb6ab449480" />
-        <field name="AreaRadius" type="IntegerTableFieldDefinition" value="12" />
         <field name="AmountOfTargets" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="MaximumTargets" type="IntegerTableFieldDefinition" value="1" />
         <field name="RootSpellID" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
@@ -26062,7 +26084,6 @@
         <field name="UUID" type="IdTableFieldDefinition" value="f67ef14b-578b-49df-9261-104f8218eac3" />
         <field name="Name" type="NameTableFieldDefinition" value="Blindness_6_AI" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7c083cd8-d89b-468e-b3a0-740012d05099" />
-        <field name="AreaRadius" type="IntegerTableFieldDefinition" value="12" />
         <field name="AmountOfTargets" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="MaximumTargets" type="IntegerTableFieldDefinition" value="1" />
         <field name="RootSpellID" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
