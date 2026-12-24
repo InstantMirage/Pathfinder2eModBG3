@@ -7512,12 +7512,91 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hb09de544g1c00g6989g75f7gd1f29dc25d67" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h9d6743d7g3c5fg38c7gda2cg842e046866e4" version="2" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="MetaMagic;ToggledDefaultAddToHotbar;IsToggled" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(HasUseCosts('ActionPoint') and IsSpell(),ModifyUseCosts(Add,ActionPoint,1,0),ModifyIconGlow(),ModifyTooltipDescription());" />
-        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
-        <field name="Conditions" type="StringTableFieldDefinition" value="IsSpell();" />
-        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(SpellDamageTypeIs(DamageType.Acid) and AutoHeighten()):ApplyStatus(ACI_RESIST_INPUT,100,LevelMapValue(H1Plus1));&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Acid) and not AutoHeighten()):ApplyStatus(ACI_RESIST_INPUT,100,SpellPowerLevel);&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Cold) and AutoHeighten()):ApplyStatus(CLD_RESIST_INPUT,100,LevelMapValue(H1Plus1));&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Cold) and not AutoHeighten()):ApplyStatus(CLD_RESIST_INPUT,100,SpellPowerLevel);&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Fire) and AutoHeighten()):ApplyStatus(FIR_RESIST_INPUT,100,LevelMapValue(H1Plus1));&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Fire) and not AutoHeighten()):ApplyStatus(FIR_RESIST_INPUT,100,SpellPowerLevel);&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Force) and AutoHeighten()):ApplyStatus(FOR_RESIST_INPUT,100,LevelMapValue(H1Plus1));&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Force) and not AutoHeighten()):ApplyStatus(FOR_RESIST_INPUT,100,SpellPowerLevel);&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Lightning) and AutoHeighten()):ApplyStatus(LGT_RESIST_INPUT,100,LevelMapValue(H1Plus1));&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Lightning) and not AutoHeighten()):ApplyStatus(LGT_RESIST_INPUT,100,SpellPowerLevel);&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Necrotic) and AutoHeighten()):ApplyStatus(NEC_RESIST_INPUT,100,LevelMapValue(H1Plus1));&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Necrotic) and not AutoHeighten()):ApplyStatus(NEC_RESIST_INPUT,100,SpellPowerLevel);&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Radiant) and AutoHeighten()):ApplyStatus(RAD_RESIST_INPUT,100,LevelMapValue(H1Plus1));&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Radiant) and not AutoHeighten()):ApplyStatus(RAD_RESIST_INPUT,100,SpellPowerLevel);&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Thunder) and AutoHeighten()):ApplyStatus(THN_RESIST_INPUT,100,LevelMapValue(H1Plus1));&#xD;&#xA;IF(SpellDamageTypeIs(DamageType.Thunder) and not AutoHeighten()):ApplyStatus(THN_RESIST_INPUT,100,SpellPowerLevel);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(HasUseCosts('ActionPoint') and IsSpell() and (SpellDamageTypeIs(DamageType.Acid) or SpellDamageTypeIs(DamageType.Cold) or SpellDamageTypeIs(DamageType.Fire) or SpellDamageTypeIs(DamageType.Force) or SpellDamageTypeIs(DamageType.Lightning) or SpellDamageTypeIs(DamageType.Necrotic) or SpellDamageTypeIs(DamageType.Radiant) or SpellDamageTypeIs(DamageType.Thunder)),ModifyUseCosts(Add,ActionPoint,1,0),ModifyIconGlow(),ModifyTooltipDescription());" />
+        <field name="ToggleOnFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(ENERGY_ABLATION,100,-1)" />
+        <field name="ToggleOffFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(ENERGY_ABLATION)" />
         <field name="ToggleGroup" type="StringTableFieldDefinition" value="Metamagic" />
         <field name="Icon" type="StringTableFieldDefinition" value="Skill_Sorcerer_Passive_Metamagic_EmpoweredSpell" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="40e17855-7f8e-4564-af22-c85858c39a37" />
+        <field name="Name" type="NameTableFieldDefinition" value="EnergyAblation_Acid" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Acid)" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_ACI,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_ACI,100,SpellPowerLevel)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="8eccd4e7-e46c-445b-ba08-67774d4e5bbb" />
+        <field name="Name" type="NameTableFieldDefinition" value="EnergyAblation_Cold" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Cold)" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_CLD,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_CLD,100,SpellPowerLevel)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="31aa5b4d-cf89-447c-bf20-641140e1521c" />
+        <field name="Name" type="NameTableFieldDefinition" value="EnergyAblation_Fire" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Fire)" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_FIR,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_FIR,100,SpellPowerLevel)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="9fbdba7a-7c90-49f2-ac89-e983e47e1851" />
+        <field name="Name" type="NameTableFieldDefinition" value="EnergyAblation_Force" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Force)" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_FOR,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_FOR,100,SpellPowerLevel)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="a5e8ae9b-5e44-4b77-9c92-06df296b1665" />
+        <field name="Name" type="NameTableFieldDefinition" value="EnergyAblation_Lightning" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Lightning)" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_LGT,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_LGT,100,SpellPowerLevel)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="228d703b-cce2-48d9-acc0-772efcf9bbdf" />
+        <field name="Name" type="NameTableFieldDefinition" value="EnergyAblation_Necrotic" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Necrotic)" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_NEC,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_NEC,100,SpellPowerLevel)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="2cb50663-5573-4ef4-9093-3b4a52cfe1f1" />
+        <field name="Name" type="NameTableFieldDefinition" value="EnergyAblation_Radiant" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Radiant)" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_RAD,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_RAD,100,SpellPowerLevel)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="91324a02-83b2-458c-b15a-a1caff4cfe19" />
+        <field name="Name" type="NameTableFieldDefinition" value="EnergyAblation_Thunder" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Thunder)" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_THN,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_THN,100,SpellPowerLevel)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
