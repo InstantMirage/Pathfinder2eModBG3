@@ -5536,6 +5536,18 @@ data "RemoveConditions" "SpellId('Target_MainHandAttack') or SpellId('Target_Off
 data "RemoveEvents" "OnSpellCast"
 data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
 
+new entry "FOLLOW_UP_ATTACK_HOLD"
+type "StatusData"
+data "StatusType" "BOOST"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+data "OnApplyFunctors" "IF(TurnBased()):UseActionResource(Movement,100%,0,true)"
+
+new entry "FOLLOW_UP_ATTACK_STEP"
+type "StatusData"
+data "StatusType" "BOOST"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+data "OnApplyFunctors" "IF(TurnBased()):RestoreResource(Movement,3,0)"
+
 new entry "FOLLOW_UP_OFFHAND"
 type "StatusData"
 data "StatusType" "BOOST"
