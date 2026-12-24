@@ -270,6 +270,23 @@ DB_ResistStacks("Fire","RAGING_RESIST_FIR");
 DB_ResistStacks("Necrotic","RAGING_RESIST_NEC");
 DB_ResistStacks("Lightning","RAGING_RESIST_LGT");
 DB_ResistStacks("Cold","RAGING_RESIST_CLD");
+DB_ResistStacks("Acid","ENERGY_ABLATION_ACI");
+DB_ResistStacks("Cold","ENERGY_ABLATION_CLD");
+DB_ResistStacks("Fire","ENERGY_ABLATION_FIR");
+DB_ResistStacks("Force","ENERGY_ABLATION_FOR");
+DB_ResistStacks("Lightning","ENERGY_ABLATION_LGT");
+DB_ResistStacks("Necrotic","ENERGY_ABLATION_NEC");
+DB_ResistStacks("Radiant","ENERGY_ABLATION_RAD");
+DB_ResistStacks("Thunder","ENERGY_ABLATION_THN");
+
+DB_EnergyAblationStatus("ENERGY_ABLATION_ACI");
+DB_EnergyAblationStatus("ENERGY_ABLATION_CLD");
+DB_EnergyAblationStatus("ENERGY_ABLATION_FIR");
+DB_EnergyAblationStatus("ENERGY_ABLATION_FOR");
+DB_EnergyAblationStatus("ENERGY_ABLATION_LGT");
+DB_EnergyAblationStatus("ENERGY_ABLATION_NEC");
+DB_EnergyAblationStatus("ENERGY_ABLATION_RAD");
+DB_EnergyAblationStatus("ENERGY_ABLATION_THN");
 
 DB_ResistStacks("All","PROTECTOR_SPHERE_DR");
 DB_ResistStacks("All","IronbloodStanceDR");
@@ -788,6 +805,23 @@ DB_ResistStacks("Fire","RAGING_RESIST_FIR");
 DB_ResistStacks("Necrotic","RAGING_RESIST_NEC");
 DB_ResistStacks("Lightning","RAGING_RESIST_LGT");
 DB_ResistStacks("Cold","RAGING_RESIST_CLD");
+DB_ResistStacks("Acid","ENERGY_ABLATION_ACI");
+DB_ResistStacks("Cold","ENERGY_ABLATION_CLD");
+DB_ResistStacks("Fire","ENERGY_ABLATION_FIR");
+DB_ResistStacks("Force","ENERGY_ABLATION_FOR");
+DB_ResistStacks("Lightning","ENERGY_ABLATION_LGT");
+DB_ResistStacks("Necrotic","ENERGY_ABLATION_NEC");
+DB_ResistStacks("Radiant","ENERGY_ABLATION_RAD");
+DB_ResistStacks("Thunder","ENERGY_ABLATION_THN");
+
+DB_EnergyAblationStatus("ENERGY_ABLATION_ACI");
+DB_EnergyAblationStatus("ENERGY_ABLATION_CLD");
+DB_EnergyAblationStatus("ENERGY_ABLATION_FIR");
+DB_EnergyAblationStatus("ENERGY_ABLATION_FOR");
+DB_EnergyAblationStatus("ENERGY_ABLATION_LGT");
+DB_EnergyAblationStatus("ENERGY_ABLATION_NEC");
+DB_EnergyAblationStatus("ENERGY_ABLATION_RAD");
+DB_EnergyAblationStatus("ENERGY_ABLATION_THN");
 
 DB_ResistStacks("All","PROTECTOR_SPHERE_DR");
 DB_ResistStacks("All","IronbloodStanceDR");
@@ -1446,6 +1480,89 @@ THEN
 PROC_SubtractResistance(_Type,_Char,_InputValue);
 
 //END_REGION
+
+//END_REGION
+
+//REGION Energy Ablation resistance lasts until the end of the caster's next turn
+//The duration of these statuses is the resistance value, so it is frozen and they are removed here instead
+
+//Casting again starts over
+IF
+StatusApplied((CHARACTER)_Char,(STRING)_Status,_,_)
+AND
+DB_EnergyAblationStatus(_Status)
+AND
+DB_EnergyAblationEnding(_Char,_Status)
+THEN
+NOT DB_EnergyAblationEnding(_Char,_Status);
+
+IF
+TurnStarted((CHARACTER)_Char)
+AND
+DB_EnergyAblationStatus((STRING)_Status)
+AND
+HasActiveStatus(_Char,_Status,1)
+THEN
+DB_EnergyAblationEnding(_Char,_Status);
+
+IF
+TurnEnded((CHARACTER)_Char)
+AND
+DB_EnergyAblationEnding(_Char,(STRING)_Status)
+THEN
+NOT DB_EnergyAblationEnding(_Char,_Status);
+RemoveStatus(_Char,_Status);
+
+IF
+LeftCombat((CHARACTER)_Char,_)
+AND
+DB_EnergyAblationStatus((STRING)_Status)
+AND
+HasActiveStatus(_Char,_Status,1)
+THEN
+NOT DB_EnergyAblationEnding(_Char,_Status);
+RemoveStatus(_Char,_Status);
+
+//Use a timer when not turn based
+IF
+StatusApplied((CHARACTER)_Char,(STRING)_Status,_,_)
+AND
+DB_EnergyAblationStatus(_Status)
+AND
+QRY_ExplorationMode(_Char)
+THEN
+RealtimeObjectTimerLaunch(_Char,_Status,6000);
+
+IF
+LeftForceTurnBased((CHARACTER)_Char)
+AND
+DB_EnergyAblationStatus((STRING)_Status)
+AND
+HasActiveStatus(_Char,_Status,1)
+THEN
+RealtimeObjectTimerLaunch(_Char,_Status,6000);
+
+IF
+SavegameLoaded()
+AND
+DB_Players((CHARACTER)_Char)
+AND
+QRY_ExplorationMode(_Char)
+AND
+DB_EnergyAblationStatus((STRING)_Status)
+AND
+HasActiveStatus(_Char,_Status,1)
+THEN
+RealtimeObjectTimerLaunch(_Char,_Status,6000);
+
+IF
+ObjectTimerFinished((CHARACTER)_Char,(STRING)_Status)
+AND
+DB_EnergyAblationStatus(_Status)
+AND
+QRY_ExplorationMode(_Char)
+THEN
+RemoveStatus(_Char,_Status);
 
 //END_REGION
 
