@@ -488,7 +488,7 @@ function HealVoid(size)
 	local source = context.Source
 	local target = context.Target
 	local has_feat = HasPassive('HealingHands',source) & (HasPassive('VersatileFont',source)|HasPassive('DivineFontHeal',source))
-	local damage_undead = Tagged('UNDEAD',target) & ~DivineCastigation(target)
+	local damage_undead = ( Tagged('UNDEAD',target) | DivineCastigation(target) )
 	
 	if size == 10 then
 		return has_feat & damage_undead
