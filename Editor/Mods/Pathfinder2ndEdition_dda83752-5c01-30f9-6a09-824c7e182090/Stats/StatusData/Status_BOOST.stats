@@ -16952,15 +16952,26 @@
         <field name="UUID" type="IdTableFieldDefinition" value="f29de5f7-a4f5-4976-a392-5de8bd033a79" />
         <field name="Name" type="NameTableFieldDefinition" value="ThermalNimbusAura_Fire_Damage" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3277c41bg07fagbf6egf886gc30f7093eb1e" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h44f97962gab17g7474gc67dg851048b63ceb" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h44f97962gab17g7474gc67dg851048b63ceb" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Status_Burning" />
         <field name="StackId" type="StringTableFieldDefinition" value="ThermalNimbusDamage" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
-        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(LevelMapValue(CharacterLevel),Fire,Magical)" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(Cause.LevelMapValue(CharacterLevel)/2,Fire,Magical);ApplyStatus(THERMAL_NIMBUS_TRIGGERED,100,1)" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="InitiateCombat;BringIntoCombat" enumeration_type_name="StatusPropertyFlags" version="1" />
-        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="IF(IsCurrentTurnInCombat(context.Target)):DealDamage(LevelMapValue(CharacterLevel),Fire,Magical)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="IF(IsCurrentTurnInCombat(context.Target) and not HasStatus('THERMAL_NIMBUS_TRIGGERED',context.Target)):DealDamage(Cause.LevelMapValue(CharacterLevel)/2,Fire,Magical);IF(IsCurrentTurnInCombat(context.Target)):ApplyStatus(THERMAL_NIMBUS_TRIGGERED,100,1)" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="2156dd48-f83b-4060-9a4e-cab994da8857" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7eaaf6a0-c0df-4450-905c-b76e768ded78" />
+        <field name="Name" type="NameTableFieldDefinition" value="THERMAL_NIMBUS_TRIGGERED" />
+        <field name="StackId" type="StringTableFieldDefinition" value="THERMAL_NIMBUS_TRIGGERED" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -16998,15 +17009,15 @@
         <field name="UUID" type="IdTableFieldDefinition" value="bf449db7-6a4b-45f6-b6f0-5895e2a4c27f" />
         <field name="Name" type="NameTableFieldDefinition" value="ThermalNimbusAura_Cold_Damage" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h63329e0agab83g6895gbd5cge8cfa998af6b" version="2" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he86dbfdag715fg2e91gcc2ege046e067e8d3" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he86dbfdag715fg2e91gcc2ege046e067e8d3" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Status_Burning" />
         <field name="FormatColor" type="EnumerationTableFieldDefinition" value="Water" enumeration_type_name="FormatStringColor" version="1" />
         <field name="StackId" type="StringTableFieldDefinition" value="ThermalNimbusDamage" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="AuraRadius" type="IntegerTableFieldDefinition" value="4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="f29de5f7-a4f5-4976-a392-5de8bd033a79" />
-        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(LevelMapValue(CharacterLevel),Cold,Magical)" />
-        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="IF(IsCurrentTurnInCombat(context.Target)):DealDamage(LevelMapValue(CharacterLevel),Cold,Magical)" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(Cause.LevelMapValue(CharacterLevel)/2,Cold,Magical);ApplyStatus(THERMAL_NIMBUS_TRIGGERED,100,1)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="IF(IsCurrentTurnInCombat(context.Target) and not HasStatus('THERMAL_NIMBUS_TRIGGERED',context.Target)):DealDamage(Cause.LevelMapValue(CharacterLevel)/2,Cold,Magical);IF(IsCurrentTurnInCombat(context.Target)):ApplyStatus(THERMAL_NIMBUS_TRIGGERED,100,1)" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="3c134510-649a-4aa7-a4bf-2dd243cc173b" />
       </fields>
     </stat_object>
