@@ -3210,7 +3210,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Status_Blinded" />
         <field name="StackId" type="StringTableFieldDefinition" value="BLINDED" />
         <field name="Boosts" type="StringTableFieldDefinition" value="SightRangeMaximum(4);ActionResourceConsumeMultiplier(Movement, 2,0);Tag(STAT_PEN_3PERC);Tag(OFF_GUARD);" />
-        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="InitiateCombat;Blind;TickingWithSource" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="InitiateCombat;Blind;IgnoreResting" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_Blinded;SG_Condition" enumeration_type_name="StatusGroupFlags" version="1" />
         <field name="StillAnimationType" type="EnumerationTableFieldDefinition" value="Blinded" enumeration_type_name="StatusAnimationType" version="1" />
         <field name="StillAnimationPriority" type="EnumerationTableFieldDefinition" value="Blinded" enumeration_type_name="StillAnimPriority" version="1" />
@@ -3225,6 +3225,17 @@
         <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(DAZZLED);" />
         <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="IF(Tagged('DAZZLED')):ApplyStatus(DAZZLED, 100, -1)" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="02e93ab2-725c-4dd3-a57c-3da8ee61a22e" />
+        <field name="Name" type="NameTableFieldDefinition" value="BLINDNESS_IMMUNE" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h79ddfdc6g11beg15bfg6ff6g5c6f152e3c43" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h6499f2d2ge84fgffbeg2c80gc8f6309da706" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Necromancy_Blindness" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -4175,6 +4186,9 @@
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="RemoveOnLongRest;ApplyToDead" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="IF(not IsImmuneToStatus(SWEATY)):ApplyStatus(SWEATY)" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_Exhausted;SG_Condition" enumeration_type_name="StatusGroupFlags" version="1" />
+        <field name="StackId" type="StringTableFieldDefinition" value="FATIGUED" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -14176,6 +14190,7 @@
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="StatusImmunity(BLEEDING);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -21758,6 +21773,75 @@
         <field name="UUID" type="IdTableFieldDefinition" value="1a168d46-8819-4496-88b8-0538db96ce82" />
         <field name="Name" type="NameTableFieldDefinition" value="PF2_GROUND_CAST_TECHNICAL" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="51f2e4d5-ad04-49ff-a2bd-f4e9b5d91513" />
+        <field name="Name" type="NameTableFieldDefinition" value="DIVE_AND_BREACH_TARGET" />
+        <field name="StackId" type="StringTableFieldDefinition" value="DIVE_AND_BREACH_TARGET" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded;OnSourceDeath" enumeration_type_name="StatusEvent" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="TickingWithSource;DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d5bd4562-45be-4801-ae96-337cacaa9383" />
+        <field name="Name" type="NameTableFieldDefinition" value="DIVE_AND_BREACH_TARGET_CRIT" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="51f2e4d5-ad04-49ff-a2bd-f4e9b5d91513" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b1560636-cbf4-4d4a-bf52-3b11bf47ce0a" />
+        <field name="Name" type="NameTableFieldDefinition" value="DIVE_AND_BREACH_TARGET_HALF" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="51f2e4d5-ad04-49ff-a2bd-f4e9b5d91513" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5d146a34-3049-4fc6-9d10-df7673cb9ac4" />
+        <field name="Name" type="NameTableFieldDefinition" value="DIVE_AND_BREACH_TARGET_SAFE" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="51f2e4d5-ad04-49ff-a2bd-f4e9b5d91513" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="8fe72c81-ed13-4f71-ae45-3dabfb98a623" />
+        <field name="Name" type="NameTableFieldDefinition" value="DIVE_AND_BREACH_CAST_3" />
+        <field name="StackId" type="StringTableFieldDefinition" value="DIVE_AND_BREACH_CAST" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="f637e652-0747-40db-8308-9289fb07a782" />
+        <field name="Name" type="NameTableFieldDefinition" value="DIVE_AND_BREACH_CAST_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="8fe72c81-ed13-4f71-ae45-3dabfb98a623" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="355daa94-df87-49fe-90ce-8dc74de231d5" />
+        <field name="Name" type="NameTableFieldDefinition" value="DIVE_AND_BREACH_CAST_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="8fe72c81-ed13-4f71-ae45-3dabfb98a623" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="3" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="fac9f782-5de0-41ac-a276-941418ed12ac" />
+        <field name="Name" type="NameTableFieldDefinition" value="DIVE_AND_BREACH_CAST_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="8fe72c81-ed13-4f71-ae45-3dabfb98a623" />
+        <field name="StackPriority" type="IntegerTableFieldDefinition" value="4" />
       </fields>
     </stat_object>
   </stat_objects>
