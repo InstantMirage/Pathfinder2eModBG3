@@ -288,6 +288,13 @@ DB_AnvilTemplates(_Template)
 THEN
 DB_NOOP(1);
 
+// Dammon lets the player use the anvil at his forge in the Grove. Combining items checks ownership even though
+// the anvil is flagged as public domain, so block that crime. Taking his belongings is still a crime.
+QRY
+QRY_CRIME_BlockRegisterCrime(_Player, "UseForbiddenItem", S_DEN_Weaponsmith_Anvil_5dc1391a-323d-4123-8b7c-3858d7aa36cd, _, _)
+THEN
+DB_NOOP(1);
+
 PROC
 PROC_ClearOutRepairDB()
 AND
