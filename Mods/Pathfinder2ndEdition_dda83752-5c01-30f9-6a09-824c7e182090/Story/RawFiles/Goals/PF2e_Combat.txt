@@ -317,8 +317,86 @@ DB_FollowUpAttack_Spell(_Spell)
 AND
 DB_FollowUpAttack_Creature(_Char,(GUIDSTRING)_Target)
 THEN
+//Attack() repositions the attacker if it can move, so use up its movement first
+ApplyStatus(_Char,"FOLLOW_UP_ATTACK_HOLD",1.0);
+RealtimeObjectTimerLaunch(_Char,"FollowUpAttack",50);
+
+//UseSpell() can also stay in place, but it skips the attack roll
+IF
+ObjectTimerFinished((CHARACTER)_Char,"FollowUpAttack")
+AND
+DB_FollowUpAttack_Creature(_Char,(GUIDSTRING)_Target)
+THEN
+DB_FollowUpAttack_Retry(_Char,_Target);
 Attack(_Char,_Target,0);
+RealtimeObjectTimerLaunch(_Char,"FollowUpAttackHold",2000);
 NOT DB_FollowUpAttack_Creature(_Char,_Target);
+
+//The follow-up attack has started, so there is no need to retry
+IF
+UsingSpellOnTarget((CHARACTER)_Char,(GUIDSTRING)_Target,_,_,_,_)
+AND
+DB_FollowUpAttack_Retry(_Char,_Target)
+THEN
+NOT DB_FollowUpAttack_Retry(_Char,_Target);
+
+//Attack() fails if the attacker's position is blocked, e.g. by an adjacent creature. Allow a short step and retry once
+//Cancelled previews cause the same event, so wait to see if the attack starts
+IF
+CastSpellFailed((CHARACTER)_Char,_,_,_,_)
+AND
+DB_FollowUpAttack_Retry(_Char,_)
+THEN
+RealtimeObjectTimerLaunch(_Char,"FollowUpAttackRetry",400);
+
+IF
+ObjectTimerFinished((CHARACTER)_Char,"FollowUpAttackRetry")
+AND
+DB_FollowUpAttack_Retry(_Char,(GUIDSTRING)_Target)
+THEN
+NOT DB_FollowUpAttack_Retry(_Char,_Target);
+DB_FollowUpAttack_Step(_Char,_Target);
+ApplyStatus(_Char,"FOLLOW_UP_ATTACK_STEP",1.0);
+RealtimeObjectTimerLaunch(_Char,"FollowUpAttackStep",50);
+RealtimeObjectTimerLaunch(_Char,"FollowUpAttackHold",3000);
+
+IF
+ObjectTimerFinished((CHARACTER)_Char,"FollowUpAttackStep")
+AND
+DB_FollowUpAttack_Step(_Char,(GUIDSTRING)_Target)
+THEN
+NOT DB_FollowUpAttack_Step(_Char,_Target);
+Attack(_Char,_Target,0);
+
+IF
+ObjectTimerFinished((CHARACTER)_Char,"FollowUpAttackHold")
+AND
+DB_FollowUpAttack_Retry(_Char,(GUIDSTRING)_Target)
+THEN
+NOT DB_FollowUpAttack_Retry(_Char,_Target);
+
+//The follow-up attack resets movement like any other (see PF2e_Movement), which ends the hold
+IF
+StatusApplied((CHARACTER)_Char,"DEBUG_RESET_MOVE",_,_)
+THEN
+RemoveStatus(_Char,"FOLLOW_UP_ATTACK_HOLD");
+
+//Paying for new movement also ends the hold, so the fallback below does not take it away
+IF
+StatusApplied((CHARACTER)_Char,(STRING)_Status,_,_)
+AND
+DB_MovementStatus(_Status)
+THEN
+RemoveStatus(_Char,"FOLLOW_UP_ATTACK_HOLD");
+
+//If there was no follow-up attack (e.g. the target already died), reset movement here
+IF
+ObjectTimerFinished((CHARACTER)_Char,"FollowUpAttackHold")
+AND
+HasActiveStatus(_Char,"FOLLOW_UP_ATTACK_HOLD",1)
+THEN
+RemoveStatus(_Char,"DEBUG_RESET_MOVE");
+ApplyStatus(_Char,"DEBUG_RESET_MOVE",-1.0,0);
 
 
 //Off-hand attacks (requires interrupt)
