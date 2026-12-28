@@ -5496,26 +5496,66 @@ data "DisplayName" "hb09de544g1c00g6989g75f7gd1f29dc25d67;1"
 data "Description" "h9d6743d7g3c5fg38c7gda2cg842e046866e4;2"
 data "Icon" "Skill_Sorcerer_Passive_Metamagic_EmpoweredSpell"
 data "Properties" "MetaMagic;ToggledDefaultAddToHotbar;IsToggled"
-data "Boosts" "UnlockSpellVariant(HasUseCosts('ActionPoint') and IsSpell(),ModifyUseCosts(Add,ActionPoint,1,0),ModifyIconGlow(),ModifyTooltipDescription());"
-data "StatsFunctorContext" "OnCast"
-data "Conditions" "IsSpell();"
-data "StatsFunctors" "IF(SpellDamageTypeIs(DamageType.Acid) and AutoHeighten()):ApplyStatus(ACI_RESIST_INPUT,100,LevelMapValue(H1Plus1));
-IF(SpellDamageTypeIs(DamageType.Acid) and not AutoHeighten()):ApplyStatus(ACI_RESIST_INPUT,100,SpellPowerLevel);
-IF(SpellDamageTypeIs(DamageType.Cold) and AutoHeighten()):ApplyStatus(CLD_RESIST_INPUT,100,LevelMapValue(H1Plus1));
-IF(SpellDamageTypeIs(DamageType.Cold) and not AutoHeighten()):ApplyStatus(CLD_RESIST_INPUT,100,SpellPowerLevel);
-IF(SpellDamageTypeIs(DamageType.Fire) and AutoHeighten()):ApplyStatus(FIR_RESIST_INPUT,100,LevelMapValue(H1Plus1));
-IF(SpellDamageTypeIs(DamageType.Fire) and not AutoHeighten()):ApplyStatus(FIR_RESIST_INPUT,100,SpellPowerLevel);
-IF(SpellDamageTypeIs(DamageType.Force) and AutoHeighten()):ApplyStatus(FOR_RESIST_INPUT,100,LevelMapValue(H1Plus1));
-IF(SpellDamageTypeIs(DamageType.Force) and not AutoHeighten()):ApplyStatus(FOR_RESIST_INPUT,100,SpellPowerLevel);
-IF(SpellDamageTypeIs(DamageType.Lightning) and AutoHeighten()):ApplyStatus(LGT_RESIST_INPUT,100,LevelMapValue(H1Plus1));
-IF(SpellDamageTypeIs(DamageType.Lightning) and not AutoHeighten()):ApplyStatus(LGT_RESIST_INPUT,100,SpellPowerLevel);
-IF(SpellDamageTypeIs(DamageType.Necrotic) and AutoHeighten()):ApplyStatus(NEC_RESIST_INPUT,100,LevelMapValue(H1Plus1));
-IF(SpellDamageTypeIs(DamageType.Necrotic) and not AutoHeighten()):ApplyStatus(NEC_RESIST_INPUT,100,SpellPowerLevel);
-IF(SpellDamageTypeIs(DamageType.Radiant) and AutoHeighten()):ApplyStatus(RAD_RESIST_INPUT,100,LevelMapValue(H1Plus1));
-IF(SpellDamageTypeIs(DamageType.Radiant) and not AutoHeighten()):ApplyStatus(RAD_RESIST_INPUT,100,SpellPowerLevel);
-IF(SpellDamageTypeIs(DamageType.Thunder) and AutoHeighten()):ApplyStatus(THN_RESIST_INPUT,100,LevelMapValue(H1Plus1));
-IF(SpellDamageTypeIs(DamageType.Thunder) and not AutoHeighten()):ApplyStatus(THN_RESIST_INPUT,100,SpellPowerLevel);"
+data "Boosts" "UnlockSpellVariant(HasUseCosts('ActionPoint') and IsSpell() and (SpellDamageTypeIs(DamageType.Acid) or SpellDamageTypeIs(DamageType.Cold) or SpellDamageTypeIs(DamageType.Fire) or SpellDamageTypeIs(DamageType.Force) or SpellDamageTypeIs(DamageType.Lightning) or SpellDamageTypeIs(DamageType.Necrotic) or SpellDamageTypeIs(DamageType.Radiant) or SpellDamageTypeIs(DamageType.Thunder)),ModifyUseCosts(Add,ActionPoint,1,0),ModifyIconGlow(),ModifyTooltipDescription());"
+data "ToggleOnFunctors" "ApplyStatus(ENERGY_ABLATION,100,-1)"
+data "ToggleOffFunctors" "RemoveStatus(ENERGY_ABLATION)"
 data "ToggleGroup" "Metamagic"
+
+new entry "EnergyAblation_Acid"
+type "PassiveData"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnCast"
+data "Conditions" "HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Acid)"
+data "StatsFunctors" "IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_ACI,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_ACI,100,SpellPowerLevel)"
+
+new entry "EnergyAblation_Cold"
+type "PassiveData"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnCast"
+data "Conditions" "HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Cold)"
+data "StatsFunctors" "IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_CLD,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_CLD,100,SpellPowerLevel)"
+
+new entry "EnergyAblation_Fire"
+type "PassiveData"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnCast"
+data "Conditions" "HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Fire)"
+data "StatsFunctors" "IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_FIR,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_FIR,100,SpellPowerLevel)"
+
+new entry "EnergyAblation_Force"
+type "PassiveData"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnCast"
+data "Conditions" "HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Force)"
+data "StatsFunctors" "IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_FOR,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_FOR,100,SpellPowerLevel)"
+
+new entry "EnergyAblation_Lightning"
+type "PassiveData"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnCast"
+data "Conditions" "HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Lightning)"
+data "StatsFunctors" "IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_LGT,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_LGT,100,SpellPowerLevel)"
+
+new entry "EnergyAblation_Necrotic"
+type "PassiveData"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnCast"
+data "Conditions" "HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Necrotic)"
+data "StatsFunctors" "IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_NEC,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_NEC,100,SpellPowerLevel)"
+
+new entry "EnergyAblation_Radiant"
+type "PassiveData"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnCast"
+data "Conditions" "HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Radiant)"
+data "StatsFunctors" "IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_RAD,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_RAD,100,SpellPowerLevel)"
+
+new entry "EnergyAblation_Thunder"
+type "PassiveData"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnCast"
+data "Conditions" "HasUseCosts('ActionPoint') and IsSpell() and SpellDamageTypeIs(DamageType.Thunder)"
+data "StatsFunctors" "IF(AutoHeighten()):ApplyStatus(ENERGY_ABLATION_THN,100,LevelMapValue(H1Plus1));IF(not AutoHeighten()):ApplyStatus(ENERGY_ABLATION_THN,100,SpellPowerLevel)"
 
 new entry "NonlethalSpell"
 type "PassiveData"
