@@ -309,7 +309,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Monster_NetherTentacle_Grapple" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h07a26580gf137g764dg33eag4d5c6d6d5b54" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h66f30f28gbceag8e83g0144g72f43a4226dd" version="2" />
-        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="RemoveStatus(Grappled);" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="RemoveStatus(GRABBED);RemoveStatus(RESTRAINED_2E);" />
         <field name="PrepareLoopSound" type="StringTableFieldDefinition" value="Generic_GeneralAction_Loop" />
         <field name="CastSound" type="StringTableFieldDefinition" value="Action_Cast_Shove" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1" />
@@ -345,7 +345,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="haeaf1acbg2554gbfc2g81e0gc966394ba0a0" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hef8f0ee4gd92cgb580gede4gbb0736c2e848" version="1" />
-        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="RemoveStatus(Grappled);" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="RemoveStatus(GRABBED);RemoveStatus(RESTRAINED_2E);" />
         <field name="PrepareSound" type="StringTableFieldDefinition" value="Generic_GeneralAction_Start" />
         <field name="PrepareLoopSound" type="StringTableFieldDefinition" value="Generic_GeneralAction_Loop" />
         <field name="CastSound" type="StringTableFieldDefinition" value="Action_Cast_Shove" />
@@ -1376,7 +1376,7 @@
         <field name="SpellRoll" type="StringTableFieldDefinition" value="not SavingThrow(Ability.Constitution, ClassDC());" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not SaveCrit()):DealDamage(StrengthModifier,Bludgeoning, Magical);IF(SaveCrit()):DealDamage((StrengthModifier)*2,Bludgeoning, Magical);IF(SaveCrit()):ApplyStatus(CriticalFailureDisplay,100,0);" />
         <field name="SpellFail" type="StringTableFieldDefinition" value="IF(not SaveCritMiss('Fort')):DealDamage(StrengthModifier/2,Bludgeoning);" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="HasStatus('Grappled',context.Target,context.Source) or HasStatus('SG_Restrained',context.Target,context.Source)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="(HasStatus('GRABBED',context.Target,context.Source) or HasStatus('RESTRAINED_2E',context.Target,context.Source)) or HasStatus('SG_Restrained',context.Target,context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_Garrote" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h92887ef4gef06g9d04gfef9g22e258787f11" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="haf52bda2g6583g8234ga573g27c14d551b02" version="1" />
@@ -1957,7 +1957,7 @@
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="Press() and CanUseWeaponActions();" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(HasWeaponDamageDice1() and not FightingStyle_GreatWeapon()):DealDamage(MainMeleeWeapon+1);IF( (HasWeaponDamageDice1() and FightingStyle_GreatWeapon()) or (HasWeaponDamageDice2() and not FightingStyle_GreatWeapon()) ):DealDamage(MainMeleeWeapon+2);IF(HasWeaponDamageDice2() and FightingStyle_GreatWeapon()):DealDamage(MainMeleeWeapon+4);IF(HasWeaponDamageDice3() and not FightingStyle_GreatWeapon()):DealDamage(MainMeleeWeapon+3);IF(HasWeaponDamageDice3() and not FightingStyle_GreatWeapon()):DealDamage(MainMeleeWeapon+6);ExecuteWeaponFunctors(MainHand);" />
         <field name="SpellFail" type="StringTableFieldDefinition" value="IF(HasWeaponDamageDice1() and not FightingStyle_GreatWeapon()):DealDamage(1,MainMeleeWeaponDamageType);IF( (HasWeaponDamageDice1() and FightingStyle_GreatWeapon()) or (HasWeaponDamageDice2() and not FightingStyle_GreatWeapon()) ):DealDamage(2,MainMeleeWeaponDamageType);IF(HasWeaponDamageDice2() and FightingStyle_GreatWeapon()):DealDamage(4,MainMeleeWeaponDamageType);IF(HasWeaponDamageDice3() and not FightingStyle_GreatWeapon()):DealDamage(3,MainMeleeWeaponDamageType);IF(HasWeaponDamageDice3() and not FightingStyle_GreatWeapon()):DealDamage(6,MainMeleeWeaponDamageType);" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="(Character() or Item()) and not Self() and not Dead() and (HasStatus('SG_Prone') or HasStatus('Grappled'))" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="(Character() or Item()) and not Self() and not Dead() and (HasStatus('SG_Prone') or HasStatus('GRABBED') or HasStatus('RESTRAINED_2E'))" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Smash" />
         <field name="CastSound" type="StringTableFieldDefinition" value="Action_Cast_MenacingAttack" />
         <field name="TargetSound" type="StringTableFieldDefinition" value="Action_Impact_MenacingAttack" />
@@ -2049,7 +2049,7 @@
         <field name="Cooldown" type="EnumerationTableFieldDefinition" value="None" enumeration_type_name="CooldownType" version="1" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="Press() and CanUseWeaponActions();" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="ApplyStatus(DAZING_BLOW,100,0);DealDamage(MainMeleeWeapon,Bludgeoning);ExecuteWeaponFunctors(MainHand);ExecuteWeaponFunctors(MainHand);" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and HasStatus('Grappled',context.Target,context.Source)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and (HasStatus('GRABBED',context.Target,context.Source) or HasStatus('RESTRAINED_2E',context.Target,context.Source))" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_PommelStrike" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9c989769g6a1ag7a5fg55fagfde6a0ec5b78" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc87034aeg012cg0752gb8b6g17f61a9954de" version="1" />
@@ -2699,7 +2699,7 @@
         <field name="Using" type="BaseClassTableFieldDefinition" value="d193419f-3602-4b8f-8c45-26023de77750" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_MixedManeuver" />
         <field name="Cooldown" type="EnumerationTableFieldDefinition" value="OncePerTurn" enumeration_type_name="CooldownType" version="1" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="ApplyStatus(Grappled,100,2);ApplyStatus(SELF,GRAPPLED_SOURCE,100,2);IF(not HasStatus('MIXED_MANEUVER', context.Source)):ApplyStatus(SELF,MIXED_MANEUVER,100,1);" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="AI_IGNORE:IF(not SkillCrit()):ApplyStatus(GRABBED,100,2);AI_IGNORE:IF(SkillCrit()):ApplyStatus(RESTRAINED_2E,100,2);AI_IGNORE:ApplyStatus(SELF,GRAPPLE_SOURCE,100,2);AI_IGNORE:SetStatusDuration(SELF,GRAPPLE_SOURCE,2,ForceSet);AI_IGNORE:IF(HasPassive('CrushingGrab',context.Source)):DealDamage(StrengthModifier,Bludgeoning,Magical);AI_IGNORE:IF(not Player(context.Source)):ApplyStatus(SELF,GRAPPLE_SOURCE_NPC,100,-1);IF(not HasStatus('MIXED_MANEUVER', context.Source)):ApplyStatus(SELF,MIXED_MANEUVER,100,1);" />
         <field name="SpellFail" type="StringTableFieldDefinition" value="ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL, 100, 0);IF(not HasStatus('MIXED_MANEUVER', context.Source)):ApplyStatus(SELF,MIXED_MANEUVER,100,1)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Monk_OpenHandTechnique_NoReactions" />
         <field name="PrepareSound" type="StringTableFieldDefinition" value="Vocal_Component_Monk_Damage" />
@@ -11656,7 +11656,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="40b67e38-d7ce-423d-a048-5a98b68a6e2f" />
         <field name="Name" type="NameTableFieldDefinition" value="OngoingMisery" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="SetStatusDuration(OFF_BALANCED,1,Add);SetStatusDuration(FEINT_ROUND,1,Add);SetStatusDuration(DAZZLED_APPLY,1,Add);SetStatusDuration(Grappled,1,Add);SetStatusDuration(POISONED,1,Add);SetStatusDuration(BLINDED,1,Add);SetStatusDuration(CLUMSY_APPLY,1,Add);SetStatusDuration(CLUMSY_2_APPLY,1,Add);SetStatusDuration(STUNNED1,1,Add);SetStatusDuration(STUNNED2,1,Add);SetStatusDuration(STUPEFIED_1,1,Add);SetStatusDuration(STUPEFIED_2,1,Add);SetStatusDuration(STUPEFIED_3,1,Add);SetStatusDuration(STUPEFIED_4,1,Add);SetStatusDuration(ENFEEBLED_APPLY,1,Add);SetStatusDuration(ENFEEBLED_2_APPLY,1,Add);SetStatusDuration(ENFEEBLED_3_APPLY,1,Add);" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="SetStatusDuration(OFF_BALANCED,1,Add);SetStatusDuration(FEINT_ROUND,1,Add);SetStatusDuration(DAZZLED_APPLY,1,Add);SetStatusDuration(GRABBED,1,Add);SetStatusDuration(RESTRAINED_2E,1,Add);SetStatusDuration(POISONED,1,Add);SetStatusDuration(BLINDED,1,Add);SetStatusDuration(CLUMSY_APPLY,1,Add);SetStatusDuration(CLUMSY_2_APPLY,1,Add);SetStatusDuration(STUNNED1,1,Add);SetStatusDuration(STUNNED2,1,Add);SetStatusDuration(STUPEFIED_1,1,Add);SetStatusDuration(STUPEFIED_2,1,Add);SetStatusDuration(STUPEFIED_3,1,Add);SetStatusDuration(STUPEFIED_4,1,Add);SetStatusDuration(ENFEEBLED_APPLY,1,Add);SetStatusDuration(ENFEEBLED_2_APPLY,1,Add);SetStatusDuration(ENFEEBLED_3_APPLY,1,Add);" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="48" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Dead() and HasStatus('FAMILIAR_AURA_STATUS') and OngoingMisery()" />
         <field name="AmountOfTargets" type="StringTableFieldDefinition" value="1" />
@@ -28210,7 +28210,7 @@
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="Press() and CanUseWeaponActions();" />
         <field name="SpellRoll" type="StringTableFieldDefinition" value="Attack2e(AttackType.MeleeWeaponAttack);CastOffhand[Attack2e(AttackType.MeleeOffHandWeaponAttack)]" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="ApplyStatus(DAZING_BLOW,100,0);DealDamage(MainMeleeWeapon,Bludgeoning);ExecuteWeaponFunctors(MainHand);ExecuteWeaponFunctors(MainHand);" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and HasStatus('Grappled',context.Target,context.Source)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and (HasStatus('GRABBED',context.Target,context.Source) or HasStatus('RESTRAINED_2E',context.Target,context.Source))" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h83757b82g2e23gca61ga9a1g1c5c6cfb7fa0" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h9d781d10g0668g32ddg863eg78529cf66852" version="1" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon, Bludgeoning)" />
